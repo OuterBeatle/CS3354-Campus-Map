@@ -1,0 +1,83 @@
+# P3 Work Split
+
+Due **Wed 9 Dec, 11:59 PM**. Pick one open part and put your name next to it. Each part is about the same amount of work.
+
+Every part includes some code, the tests for that code, one section of the report, and your few minutes in the demo.
+
+Everyone also writes their own **§8** (what you did) and their own row in **§9** (any AI you used).
+
+---
+
+## The 6 parts
+
+### Part A: Setup, details panel, and putting it together
+- Make the starting folders and empty files so everyone else can begin
+- Write the README (how to install, run, and test)
+- Make the panel that shows a place's details (name, category, description, address, and a "back to results" button), plus its tests
+- Write report **§3** (what we built and how it differs from P2), **§1** (summary, written last), and **Appendix C** (folder map)
+- Combine everyone's sections into the final document
+
+Name: **Jay Windisch**
+
+### Part B: Campus data
+- Make the list of UTD places (name, category, location on the map, description)
+- Write the code that loads the list and rejects bad entries
+- Finish spike S-01 with real numbers
+- Write report **§2** (what we built vs. dropped) and **§0.4** (changes since P2)
+
+Name: ________
+
+### Part C: Search and filter
+- Write the search code (by name or keyword) and the category filter
+- Make the search box, the results list, the clear button, and the "no results" message
+- Test that searches finish in under 2 seconds
+- Write report **§7** (demo plan), make the slides, and submit the PDF
+
+Name: ________
+
+### Part D: Walking directions
+- Make the campus walkway data (points and paths between buildings)
+- Write the code that finds the shortest route
+- Make the directions panel and the "no route found" message
+- Write report **§6** (limitations and what we'd do next)
+
+Name: ________
+
+### Part E: The map
+- Make the main page and the map (markers, zoom to the selected place, map credit line)
+- Make the page work on phone and desktop sizes
+- Write report **§5** (traceability table)
+
+Name: ________
+
+### Part F: Testing
+- Write tests that run the whole app from start to finish
+- Do the manual checks: load time, phone/desktop size, keyboard-only use, bad searches
+- Get the coverage number and the mutation score
+- Follow the README on your own computer from scratch and paste the result (**Appendix B**)
+- Write report **§4** (testing, the biggest section) using everyone's test notes
+
+Name: ________
+
+---
+
+## Rules
+
+1. Only change your own files. If you need something changed in someone else's file, ask them.
+2. Commit often. Your commits are the proof of your work.
+3. Write your report section in its own file in `docs/p3/sections/`. The file names are listed in [sections/README.md](sections/README.md).
+4. Remember no passwords, API keys, or real personal info anywhere.
+
+---
+
+## Choices left open from P2
+
+The team needs to decide these early:
+
+1. **Requirement numbers:** P1 and P2 number FR-02 to FR-09 differently. Pick one list and use it everywhere.
+2. **Tools to build with:** P2 never picked them. One option: Node.js + Express (server), Leaflet + OpenStreetMap (map, no key needed), JSON files (data), Jest (tests).
+3. **Walking directions (FR-10, FR-11):** build them, or drop them and say why in §2.
+4. **Staff editing (FR-12, FR-13):** build it, or drop it and say why in §2.
+5. **Data source:** which UTD location info we're allowed to use, and how we credit it.
+6. **Hosting:** run it on a laptop for the demo, or put it online.
+7. **Demo date:** find out when our slot is.
