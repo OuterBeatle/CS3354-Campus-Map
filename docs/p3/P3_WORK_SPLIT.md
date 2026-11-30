@@ -33,7 +33,7 @@ Name: ________
 - Test that searches finish in under 2 seconds
 - Write report **§7** (demo plan), make the slides, and submit the PDF
 
-Name: ________
+Name: **Kaylee Vo**
 
 ### Part D: Walking directions
 - Make the campus walkway data (points and paths between buildings)
