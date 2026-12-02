@@ -1,0 +1,77 @@
+/*
+ * Owner: Jay (Part A). Connects the parts of the page. If your part needs a change
+ * here, ask Jay.
+ *
+ * Each part provides one global with a create() function. These are the methods
+ * this file calls, so please keep these names:
+ *
+ *   CampusMap.create(el)                          Part E, public/js/map.js
+ *     .showPlaces(places, { onSelect(place) })      draw markers; marker click calls onSelect
+ *     .focusPlace(place)                            zoom to and highlight one place (FR-04)
+ *     .drawRoute(route) / .clearRoute()             route = { points: [[lat, lng], ...] }
+ *
+ *   SearchUI.create(el, { onSelect(place) })      Part C, public/js/search-ui.js
+ *     .showResults() / .hideResults()               show or hide the results list
+ *
+ *   DirectionsUI.create(el, { onRoute(route), onClear() })   Part D, public/js/directions-ui.js
+ *     .setPlaces(places)                            places to offer as start and end
+ *
+ *   DetailsPanel.create(el, { onBack() })         Part A, public/js/details-panel.js
+ *     .show(place) / .hide()
+ */
+(function (root, factory) {
+  'use strict';
+  var app = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = app;
+  } else {
+    root.CampusCompassApp = app;
+    root.document.addEventListener('DOMContentLoaded', function () { app.start(root); });
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  async function loadPlaces(env) {
+    try {
+      var response = await env.fetch('/api/places');
+      if (!response.ok) throw new Error('GET /api/places answered ' + response.status);
+      return await response.json();
+    } catch (error) {
+      env.console.error('Could not load campus places:', error);
+      return [];
+    }
+  }
+
+  /** env is the browser window in real use, or a fake one in tests. */
+  async function start(env) {
+    var doc = env.document;
+    var map, search, details;
+
+    function selectPlace(place) {
+      map.focusPlace(place);
+      search.hideResults();
+      details.show(place);
+    }
+
+    map = env.CampusMap.create(doc.getElementById('map'));
+    search = env.SearchUI.create(doc.getElementById('search'), { onSelect: selectPlace });
+    details = env.DetailsPanel.create(doc.getElementById('details'), {
+      onBack: function () {
+        details.hide();
+        search.showResults();
+      }
+    });
+    var directions = env.DirectionsUI.create(doc.getElementById('directions'), {
+      onRoute: function (route) { map.drawRoute(route); },
+      onClear: function () { map.clearRoute(); }
+    });
+
+    var places = await loadPlaces(env);
+    map.showPlaces(places, { onSelect: selectPlace });
+    directions.setPlaces(places);
+
+    return { map: map, search: search, details: details, directions: directions, places: places, selectPlace: selectPlace };
+  }
+
+  return { start: start };
+});

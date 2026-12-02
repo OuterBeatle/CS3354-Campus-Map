@@ -1,0 +1,39 @@
+/* Owner: Jay (Part A). Styles for the place details panel. */
+
+.details-panel[hidden] { display: none; }
+
+.details-panel {
+  padding: 0.75rem;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  background: #fff;
+  overflow-wrap: anywhere; /* long names or addresses must not cause sideways scrolling (QR-03) */
+}
+
+.details-back {
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  min-height: 2.5rem; /* easy to tap on a phone */
+  font: inherit;
+  border: 1px solid #154734;
+  border-radius: 4px;
+  background: #fff;
+  color: #154734;
+  cursor: pointer;
+}
+
+.details-back:hover { background: #e8f0ec; }
+
+.details-back:focus-visible,
+.details-title:focus-visible {
+  outline: 3px solid #e87500;
+  outline-offset: 2px;
+}
+
+.details-title { margin: 0 0 0.5rem; font-size: 1.2rem; }
+
+.details-fields { margin: 0; }
+.details-fields dt { font-weight: 600; margin-top: 0.5rem; }
+.details-fields dd { margin: 0.1rem 0 0; }
+
+.details-empty { color: #52606d; font-style: italic; }

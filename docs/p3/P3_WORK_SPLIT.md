@@ -70,14 +70,29 @@ Name: ________
 
 ---
 
-## Choices left open from P2
+## Decisions (agreed by the team)
 
-The team needs to decide these early:
+1. **Requirement numbers:** use the P2 numbers everywhere.
+2. **Tools to build with:** Node.js + Express (server), Leaflet + OpenStreetMap (map, no key needed), JSON files (data), Jest (tests). No API keys and no build step.
+3. **Walking directions (FR-10, FR-11):** build a small version that covers a few main buildings.
+4. **Staff editing (FR-12, FR-13):** dropped. Explain why in §2.
+5. **Data source:** type in place info from UTD's public campus map. Credit UTD and OpenStreetMap on the page and in the report.
+6. **Hosting:** run it on a laptop for the demo. Not online.
+7. **Demo date:** still open. Someone needs to find out our slot.
 
-1. **Requirement numbers:** P1 and P2 number FR-02 to FR-09 differently. Pick one list and use it everywhere.
-2. **Tools to build with:** P2 never picked them. One option: Node.js + Express (server), Leaflet + OpenStreetMap (map, no key needed), JSON files (data), Jest (tests).
-3. **Walking directions (FR-10, FR-11):** build them, or drop them and say why in §2.
-4. **Staff editing (FR-12, FR-13):** build it, or drop it and say why in §2.
-5. **Data source:** which UTD location info we're allowed to use, and how we credit it.
-6. **Hosting:** run it on a laptop for the demo, or put it online.
-7. **Demo date:** find out when our slot is.
+---
+
+## Who owns which files
+
+The starting files are in place. Each one starts with an "Owner" comment. `public/js/main.js` lists the functions each browser file must provide, so please keep those names.
+
+| Part | Files |
+|---|---|
+| A | `package.json`, `README.md`, `server/app.js`, `server/index.js`, `public/js/main.js`, `public/js/details-panel.js`, `public/css/details-panel.css`, `scripts/`, `tests/unit/app.test.js`, `tests/unit/main.test.js`, `tests/unit/details-panel.test.js`, `tests/unit/combine-sections.test.js` |
+| B | `server/database.js`, `server/routes/places.js`, `server/data/places.json`, `tests/unit/database.test.js`, `spikes/s-01/` |
+| C | `server/search.js`, `server/routes/search.js`, `public/js/search-ui.js`, `tests/unit/search.test.js` |
+| D | `server/routing.js`, `server/routes/route.js`, `server/data/walkways.json`, `public/js/directions-ui.js`, `tests/unit/routing.test.js` |
+| E | `public/index.html`, `public/css/style.css`, `public/js/map.js` |
+| F | `tests/e2e/`, plus any test config F adds (for example, mutation testing) |
+
+Each test file starts with a list of `test.todo` items as a checklist. Turn them into real tests. If you need a new npm package, ask Jay to add it to `package.json`.

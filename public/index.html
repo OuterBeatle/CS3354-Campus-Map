@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Owner: Part E (the map and main page). Part A made the starting version. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCompass: UTD campus map</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/details-panel.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>CampusCompass</h1>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <!-- Part C fills this in (public/js/search-ui.js) -->
+      <section id="search" aria-label="Search campus places"></section>
+      <!-- Part A fills this in (public/js/details-panel.js) -->
+      <section id="details" hidden></section>
+      <!-- Part D fills this in (public/js/directions-ui.js) -->
+      <section id="directions" aria-label="Walking directions"></section>
+    </aside>
+    <!-- Part E fills this in (public/js/map.js) -->
+    <div id="map" class="map" aria-label="Campus map"></div>
+  </main>
+
+  <footer class="app-footer">
+    <!-- TODO (Part E): data credit, for example
+         "Place information from the UTD public campus map. Map data © OpenStreetMap contributors." (FR-14) -->
+  </footer>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/search-ui.js"></script>
+  <script src="/js/directions-ui.js"></script>
+  <script src="/js/details-panel.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
