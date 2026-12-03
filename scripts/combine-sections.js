@@ -14,6 +14,7 @@ const OUT_FILE = path.join(OUT_DIR, 'P3_Report.md');
 
 // Fixed sections, in report order. §8 and §9 have one file per person (08_<name>.md, 09_<name>.md).
 const ORDER = [
+  '00_cover_and_records.md',
   '00_4_changes_since_p2.md',
   '01_executive_summary.md',
   '02_final_scope.md',

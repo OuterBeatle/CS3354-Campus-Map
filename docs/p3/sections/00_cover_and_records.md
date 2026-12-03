@@ -1,0 +1,53 @@
+# CampusCompass: UT Dallas Campus Map
+
+Owner: Jay Windisch (Part A). Cover table and §0.1 to §0.3. §0.4 is in its own file (Part B).
+
+<!-- Lines starting with TODO are notes to fill in later. Delete them before combining. -->
+
+**Project Deliverable P3: Final System, Testing, Report, and Demo**
+CE/CS/SE 3354 Software Engineering, Fall 2026
+
+| | |
+|---|---|
+| Project title | CampusCompass: UT Dallas Campus Map |
+| Team number and section | Team 11, section .003 |
+| Team members (name · net ID) | Riven Amdal · RTA230000<br>Arsh Heer · ASH230010<br>Cyril Canete · CCC220007<br>Michael Dezeeuw · MGD220000<br>Kaylee Vo · KPV220001<br>Jay Windisch · DAL887067 |
+| Repository URL | <https://github.com/OuterBeatle/CS3354-Campus-Map> |
+| Release tag or final commit hash | TODO: tag the final commit `P3` on 9 Dec and put the hash here |
+| Demonstration slot | TODO: date and time of our slot |
+| Document version | 2.0 |
+| Date | 9 December 2026 |
+
+# 0 Records
+
+## 0.1 Revision history
+
+| Version | Date | Author | Summary of change |
+|---|---|---|---|
+| 0.1 | 17 Oct 2026 | Riven Amdal, Cyril Canete, Michael Dezeeuw, Arsh Heer, Kaylee Vo, Jay Windisch | P1 proposal and requirements baseline |
+| 1.0 | 8 Nov 2026 | Riven Amdal, Cyril Canete, Michael Dezeeuw, Arsh Heer, Kaylee Vo, Jay Windisch | P2 baseline (commit `8cd4769`) |
+| 2.0 | 9 Dec 2026 | Riven Amdal, Cyril Canete, Michael Dezeeuw, Arsh Heer, Kaylee Vo, Jay Windisch | P3 final: working system, testing, traceability, demo plan |
+
+<!-- The P2 cover says "Git tag P2", but the repository has no tags. Either add the P2 tag to commit 8cd4769 or keep citing the commit hash, as above. -->
+
+## 0.2 Individual contribution record for P3
+
+<!-- Each person fills in their own row. Name the files and sections, not the activity. Every commit listed here must be on main by the deadline. -->
+
+| Team member | What this person produced for P3 (name the sections and files) | Evidence | Verifiable at |
+|---|---|---|---|
+| Riven Amdal | TODO | TODO: commit hashes | github.com/OuterBeatle/CS3354-Campus-Map |
+| Arsh Heer | TODO | TODO: commit hashes | github.com/OuterBeatle/CS3354-Campus-Map |
+| Cyril Canete | TODO | TODO: commit hashes | github.com/OuterBeatle/CS3354-Campus-Map |
+| Michael Dezeeuw | TODO | TODO: commit hashes | github.com/OuterBeatle/CS3354-Campus-Map |
+| Kaylee Vo | Part C: search and filter (`server/search.js`, `server/routes/search.js`, `public/js/search-ui.js`, `tests/unit/search.test.js`), §7 demo plan, demo slides. TODO: confirm | `f7a7879`; TODO: later commits | github.com/OuterBeatle/CS3354-Campus-Map |
+| Jay Windisch | Part A: project setup and README; details panel (`public/js/details-panel.js`, `public/css/details-panel.css`) and its tests; server and page wiring (`server/app.js`, `server/index.js`, `public/js/main.js`); report build script (`scripts/combine-sections.js`); §0 to §0.3, §1, §3, Appendix C. TODO: confirm | `85a6963`, `51254ed`; TODO: later commits | github.com/OuterBeatle/CS3354-Campus-Map |
+
+## 0.3 Where your evidence lives
+
+| | |
+|---|---|
+| Repository URL (code, tests, diagram sources) | <https://github.com/OuterBeatle/CS3354-Campus-Map> |
+| Access: public, or instructor has read access? | TODO: confirm the repository is public, or that the instructor has read access |
+| Document collaboration platform, if not Git | None. The report is written as Markdown files in `docs/p3/sections/` in the same repository, so every section has commit history. |
+| Appendix A supplied? | Not needed, because the report was written in Git. |
