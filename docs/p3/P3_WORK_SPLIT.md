@@ -25,7 +25,7 @@ Name: **Jay Windisch**
 - Finish spike S-01 with real numbers
 - Write report **§2** (what we built vs. dropped) and **§0.4** (changes since P2)
 
-Name: ________
+Name: **Cyril Canete**
 
 ### Part C: Search and filter
 - Write the search code (by name or keyword) and the category filter
@@ -78,7 +78,7 @@ Name: ________
 4. **Staff editing (FR-12, FR-13):** dropped. Explain why in §2.
 5. **Data source:** type in place info from UTD's public campus map. Credit UTD and OpenStreetMap on the page and in the report.
 6. **Hosting:** run it on a laptop for the demo. Not online.
-7. **Demo date:** still open. Someone needs to find out our slot.
+7. **Demo date:** Wednesday, December 9 at 1:24 p.m.
 
 ---
 
