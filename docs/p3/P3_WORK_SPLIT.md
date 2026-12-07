@@ -48,7 +48,7 @@ Name: ________
 - Make the page work on phone and desktop sizes
 - Write report **§5** (traceability table)
 
-Name: ________
+Name: **Michael DeZeeuw**
 
 ### Part F: Testing
 - Write tests that run the whole app from start to finish
