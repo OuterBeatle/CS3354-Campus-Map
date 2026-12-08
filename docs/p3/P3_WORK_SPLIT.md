@@ -41,7 +41,7 @@ Name: **Kaylee Vo**
 - Make the directions panel and the "no route found" message
 - Write report **§6** (limitations and what we'd do next)
 
-Name: ________
+Name: **Arsh Heer**
 
 ### Part E: The map
 - Make the main page and the map (markers, zoom to the selected place, map credit line)
