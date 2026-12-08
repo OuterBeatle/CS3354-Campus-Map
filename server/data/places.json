@@ -1,1 +1,93 @@
-[]
+[
+  {
+    "id": "ecss",
+    "name": "Engineering and Computer Science South",
+    "category": "academic",
+    "lat": 32.98616,
+    "lng": -96.75036,
+    "description": "Engineering and computer science building off Franklyn Jenifer Drive.",
+    "keywords": ["ECSS", "ECS South"]
+  },
+  {
+    "id": "ecsn",
+    "name": "Engineering and Computer Science North",
+    "category": "academic",
+    "lat": 32.98688,
+    "lng": -96.75036,
+    "description": "Engineering and computer science building north of ECS South, near Rock Garden.",
+    "keywords": ["ECSN", "ECS North"]
+  },
+  {
+    "id": "slc",
+    "name": "Science Learning Center",
+    "category": "academic",
+    "lat": 32.9887,
+    "lng": -96.75032,
+    "description": "Academic building near the Founders buildings on the main campus.",
+    "keywords": ["SLC", "Science Learning Center"]
+  },
+  {
+    "id": "mc",
+    "name": "Eugene McDermott Library",
+    "category": "library",
+    "lat": 32.98693,
+    "lng": -96.74763,
+    "description": "Campus library with study rooms and research assistance.",
+    "keywords": ["MC", "McDermott", "study rooms"]
+  },
+  {
+    "id": "jsom-starbucks",
+    "name": "Starbucks at JSOM",
+    "category": "dining",
+    "lat": 32.98463,
+    "lng": -96.7478,
+    "description": "Coffee counter inside the Naveen Jindal School of Management. The pin marks the building.",
+    "keywords": ["Starbucks", "JSOM", "Jindal", "coffee"]
+  },
+  {
+    "id": "ssb",
+    "name": "Student Services Building",
+    "category": "facilities",
+    "lat": 32.9859,
+    "lng": -96.74884,
+    "description": "Campus building for student services, including Admissions.",
+    "keywords": ["SSB", "Student Services", "Admissions"]
+  },
+  {
+    "id": "vc",
+    "name": "UT Dallas Visitor Center",
+    "category": "facilities",
+    "lat": 32.99046,
+    "lng": -96.75081,
+    "address": "2830 Rutford Ave, Richardson, TX 75080",
+    "description": "Visitor information and the starting point for undergraduate campus tours.",
+    "keywords": ["VC", "Visitor Center", "campus tours", "Rutford"]
+  },
+  {
+    "id": "ps1",
+    "name": "Parking Structure 1",
+    "category": "parking",
+    "lat": 32.98599,
+    "lng": -96.74546,
+    "description": "Parking garage on the east side of campus.",
+    "keywords": ["PS1", "Parking Structure 1", "parking garage"]
+  },
+  {
+    "id": "ps4",
+    "name": "Parking Structure 4",
+    "category": "parking",
+    "lat": 32.98613,
+    "lng": -96.753,
+    "description": "Parking garage on the west side of campus.",
+    "keywords": ["PS4", "Parking Structure 4", "parking garage"]
+  },
+  {
+    "id": "ch7",
+    "name": "Canyon Creek Heights North",
+    "category": "residential",
+    "lat": 32.98161,
+    "lng": -96.75535,
+    "description": "University Housing apartment building on the southwest side of campus.",
+    "keywords": ["CH7", "Canyon Creek", "campus housing", "apartments"]
+  }
+]
