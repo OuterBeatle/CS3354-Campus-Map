@@ -13,8 +13,9 @@ CE/CS/SE 3354 Software Engineering, Fall 2026
 | Team number and section | Team 11, section .003 |
 | Team members (name · net ID) | Riven Amdal · RTA230000<br>Arsh Heer · ASH230010<br>Cyril Canete · CCC220007<br>Michael Dezeeuw · MGD220000<br>Kaylee Vo · KPV220001<br>Jay Windisch · DAL887067 |
 | Repository URL | <https://github.com/OuterBeatle/CS3354-Campus-Map> |
-| Release tag or final commit hash | TODO: tag the final commit `P3` on 9 Dec and put the hash here |
-| Demonstration slot | None. P3 is a recorded video, due 11 Dec 2026 |
+| Release tag or final commit hash | TODO: after PR #2 is merged into main, tag that commit `P3` and put the hash here |
+| Demonstration | Recorded video, linked below |
+| Demonstration video (anyone at UT Dallas can open) | TODO: OneDrive or UT Dallas Box link to the final video |
 | Document version | 2.0 |
 | Date | 9 December 2026 |
 
