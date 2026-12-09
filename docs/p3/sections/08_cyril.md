@@ -1,0 +1,5 @@
+## 8 Individual evidence — Cyril Canete
+
+| Member | What I produced | Where to verify it | One thing I got wrong and fixed |
+|---|---|---|---|
+| Cyril Canete (`cyrilcanete`) | I prepared the 10-location campus dataset, implemented the loader and validation rules, and wrote 13 passing database tests. I also ran and documented the S-01 data-loading experiment. | [Part B commit `c879581`](https://github.com/OuterBeatle/CS3354-Campus-Map/commit/c879581), [PR #1](https://github.com/OuterBeatle/CS3354-Campus-Map/pull/1), [database tests](../../../tests/unit/database.test.js), and [S-01 results](../../../spikes/s-01/README.md). | The original Science Learning Center pin pointed to the nearby Sciences Building. I corrected it using the [Science Learning Center listing](https://mapcarta.com/W263733699) and reran S-01. All 10 records loaded with zero rejections. |
