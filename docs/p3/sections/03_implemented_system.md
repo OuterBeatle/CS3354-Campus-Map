@@ -35,11 +35,12 @@ When the user picks a place from the search results or clicks its marker, `main.
 
 - the place's **name** as a heading,
 - its **category**, **address**, and **description**, but only the ones the record has (FR-05 asks for "available" details). Blank fields are left out. If a place has no address and no description, the panel says "No other details are available for this place.",
-- a **"Back to results"** button that closes the panel and brings the results list back.
+- a **"Back to results"** button that closes the panel and brings the results list back;
+- a **"Directions to here"** button that fills in the destination in the walking directions panel and asks for a starting place (UC-02 steps 1 and 2).
 
-Requirements it covers: FR-05 and FR-09 (show the available details for the selected place; P2 lists these as two rows with almost the same wording), UC-04, QR-03 (long text wraps, so there is no sideways scrolling at 360 px), and QR-04 (opening the panel moves keyboard focus to the place name, the back button is a real button, and Escape also goes back). The panel writes data with `textContent` only, so text in the data file can never run as code.
+Requirements it covers: FR-05 (show the available details for the selected place), FR-09 (go back from the details to the results), UC-04, UC-02 steps 1 and 2, QR-03 (long text wraps, so there is no sideways scrolling at 360 px), and QR-04 (opening the panel moves keyboard focus to the place name, the back button is a real button, and Escape also goes back). The panel writes data with `textContent` only, so text in the data file can never run as code.
 
-Tests: `tests/unit/details-panel.test.js` (22 tests) and `tests/unit/main.test.js` (8 tests, connecting the parts with fakes). Both run in Jest with jsdom, a simulated browser.
+Tests: `tests/unit/details-panel.test.js` (24 tests) and `tests/unit/main.test.js` (8 tests, connecting the parts with fakes). Both run in Jest with jsdom, a simulated browser.
 
 ### How the parts connect
 
