@@ -1,6 +1,6 @@
 # 5 End-to-end traceability
 
-Owner: Part E (Michael Kidane, absent). Drafted by Jay Windisch so the section exists. Budget: 2 to 3 pages.
+Owner: Part E Michael Budget: 2 to 3 pages.
 
 <!-- Rows are the P2 requirements and ADRs (commit 8cd4769). Line numbers are from branch p3/integration on 9 Dec 2026; re-check them after the final merge. Test IDs are from §4.3. -->
 
