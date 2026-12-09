@@ -9,7 +9,7 @@ Owner: Jay Windisch. Everyone records their own part; Jay stitches the video tog
 - Every demo needs **one scenario working end to end**, linked to **a requirement, a design element, the code and a test**, and needs to **name our real limitations**.
 - Camera on or off is your choice. Record as many takes as you like.
 - **Due Fri 11 Dec, 11:59 PM**, together with the report. The video link goes on **the first page of the P3 PDF**, and anyone at UT Dallas must be able to open it. The repository's **main branch** is what gets graded.
-- **We keep everything on GitHub.** Clips go on a draft release, and the final video goes on the `P3` release (the repo is public, so anyone can open it). The professor's announcement names OneDrive or UT Dallas Box for the link, so we either confirm with Dr. Seker that a GitHub release link is fine or also post a Box copy.
+- **Where files go.** Clips go on the GitHub draft release (below). The final joined video goes on **Jay's UT Dallas OneDrive** (the Microsoft 365 account that comes with every UTD login), shared as **"People in The University of Texas at Dallas"**, and that link goes on the cover. A copy is also attached to the `P3` GitHub release as our record.
 - The demonstration is 18 of P3's 100 points; the report is 82.
 
 ## Running order (about 12 to 13 minutes)
@@ -119,7 +119,7 @@ Show while talking: the details panel, `public/js/main.js`, the test run (`npm t
 
 - [ ] The "video" email went to Dr. Seker by 6 Dec. (If it didn't, email now and explain.)
 - [ ] PR #1 and PR #2 merged into **main**, final commit tagged `P3`, hash on the cover.
-- [ ] Final video attached to the `P3` GitHub release, and that release link on page 1 of the PDF (cover table). Dr. Seker OK with a GitHub link (or a Box copy posted too).
+- [ ] Final video on Jay's UTD OneDrive, shared with people at UT Dallas, link on page 1 of the PDF (cover table). Test the link in a private window signed in as a teammate. Copy attached to the `P3` GitHub release.
 - [ ] Every member's §8 and §9 is in; what each person says in their segment matches their §8.
 - [ ] Appendix B (clean clone) done by someone other than Jay.
 - [ ] Go through the checklist near the end of the professor's clinic slides.

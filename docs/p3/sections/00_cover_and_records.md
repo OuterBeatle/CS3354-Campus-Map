@@ -15,7 +15,7 @@ CE/CS/SE 3354 Software Engineering, Fall 2026
 | Repository URL | <https://github.com/OuterBeatle/CS3354-Campus-Map> |
 | Release tag or final commit hash | TODO: after PR #2 is merged into main, tag that commit `P3` and put the hash here |
 | Demonstration | Recorded video, linked below |
-| Demonstration video (anyone at UT Dallas can open) | TODO: link to the final video on the `P3` GitHub release |
+| Demonstration video (anyone at UT Dallas can open) | TODO: UT Dallas OneDrive link to the final video (shared with people at UT Dallas) |
 | Document version | 2.0 |
 | Date | 9 December 2026 |
 
