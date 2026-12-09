@@ -9,7 +9,7 @@ Owner: Jay Windisch. Everyone records their own part; Jay stitches the video tog
 - Every demo needs **one scenario working end to end**, linked to **a requirement, a design element, the code and a test**, and needs to **name our real limitations**.
 - Camera on or off is your choice. Record as many takes as you like.
 - **Due Fri 11 Dec, 11:59 PM**, together with the report. The video link goes on **the first page of the P3 PDF**, and anyone at UT Dallas must be able to open it. The repository's **main branch** is what gets graded.
-- **Where files go.** Clips go on the GitHub draft release (below). The final joined video goes on **Jay's UT Dallas OneDrive** (the Microsoft 365 account that comes with every UTD login), shared as **"People in The University of Texas at Dallas"**, and that link goes on the cover. A copy is also attached to the `P3` GitHub release as our record.
+- **Where files go.** Clips go in a OneDrive folder through the upload link Jay posts in Discord. The final joined video goes on **Jay's UT Dallas OneDrive** (the Microsoft 365 account that comes with every UTD login), shared as **"People in The University of Texas at Dallas"**, and that link goes on the cover. A copy is also attached to the `P3` GitHub release as our record.
 - The demonstration is 18 of P3's 100 points; the report is 82.
 
 ## Running order (about 12 to 13 minutes)
@@ -30,7 +30,7 @@ Slides: `docs/p3/slides/CampusCompass_P3_Video.pptx` (Arsh's deck, updated with 
 3. Record with whatever you like: Windows Game Bar (Win+Alt+R), OBS, or a Teams or Zoom meeting with only you in it. Camera optional.
 4. Use a headset or quiet room. Do a 5-second test and listen back before the real take.
 5. Leave a second of silence at the start and end so the cuts are clean.
-6. Export as MP4 with the file name above and upload it to the draft release **"P3 video clips (team uploads)"**: on GitHub open **Releases**, click the pencil (edit) on the draft, drag the file into "Attach binaries", then **Update release**. Files up to 2 GB are fine. Don't commit video files to the repository.
+6. Export as MP4 with the file name above and upload it with the OneDrive upload link Jay posts in Discord. Don't commit video files to the repository.
 
 ## Segment 2: Cyril, Part B (about 2 minutes)
 
