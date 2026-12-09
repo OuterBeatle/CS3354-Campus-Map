@@ -40,6 +40,8 @@
       throw new TypeError('DetailsPanel.create needs a container element');
     }
     var onBack = options && typeof options.onBack === 'function' ? options.onBack : function () {};
+    // Optional: when given, the panel shows a "Directions to here" button (UC-02 step 1).
+    var onDirections = options && typeof options.onDirections === 'function' ? options.onDirections : null;
     var doc = container.ownerDocument;
     var titleId = (container.id || 'details') + '-title';
     var current = null;
@@ -82,6 +84,12 @@
       if (list.children.length > 0) container.appendChild(list);
       if (!hasText(place.address) && !hasText(place.description)) {
         container.appendChild(make('p', 'details-empty', NO_DETAILS_MESSAGE));
+      }
+      if (onDirections) {
+        var directions = make('button', 'details-directions', 'Directions to here');
+        directions.type = 'button';
+        directions.addEventListener('click', function () { onDirections(current); });
+        container.appendChild(directions);
       }
       return title;
     }

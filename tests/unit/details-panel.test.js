@@ -196,3 +196,21 @@ describe('loading as a plain browser script', () => {
     expect(typeof window.DetailsPanel.create).toBe('function');
   });
 });
+
+describe('"Directions to here" (UC-02 step 1)', () => {
+  test('is left out when no onDirections function is given', () => {
+    panel.show(ECSS);
+    expect(container.querySelector('.details-directions')).toBeNull();
+  });
+
+  test('calls onDirections with the place being shown', () => {
+    const onDirections = jest.fn();
+    panel = DetailsPanel.create(container, { onBack, onDirections });
+    panel.show(ECSS);
+    const button = container.querySelector('.details-directions');
+    expect(button.textContent).toBe('Directions to here');
+    expect(button.type).toBe('button');
+    button.click();
+    expect(onDirections).toHaveBeenCalledWith(ECSS);
+  });
+});
