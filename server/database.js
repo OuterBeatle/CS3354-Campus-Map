@@ -17,23 +17,86 @@
 //   }
 
 const fs = require('fs');
-
+const allowedCategories = new Set([
+  'academic', 'dining', 'facilities', 'library', 'parking', 'residential',
+]);
 /**
  * Reads the place list from a JSON file and returns the records that pass validatePlace.
- * TODO (Part B): reject bad entries using validatePlace and say which ones were dropped.
+ * Skips invalid records and keeps the first valid record for each ID.
  */
 function loadPlaces(filePath) {
-  const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  return Array.isArray(raw) ? raw : [];
+  const placeRecords = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  
+  if (!Array.isArray(placeRecords)) 
+  {
+    return [];
+  }
+
+const seenPlaceIds  = new Set();
+
+return placeRecords.filter((place, index) => {
+  const validation = validatePlace(place);
+  
+  if (!validation.ok) 
+    {
+    console.warn(`Skipping record ${index + 1}: ${validation.reason}`);
+    return false;
+  }
+
+  if (seenPlaceIds.has(place.id)) 
+    {
+    console.warn(`Skipping duplicate place ID: ${place.id}`);
+    return false;
+  }
+
+  seenPlaceIds.add(place.id);
+  return true;
+});
 }
 
 /**
  * Checks one record against the agreed shape (QR-06).
  * Should return { ok: true } or { ok: false, reason: 'why it was rejected' }.
- * TODO (Part B)
+ * Reports the first validation problem so loadPlaces can log why it skipped the record.
  */
-function validatePlace(place) { // eslint-disable-line no-unused-vars
-  throw new Error('validatePlace is not written yet (Part B)');
+function validatePlace(place) 
+{
+  // Reject non-object entries before reading any place fields.
+  if (place === null || typeof place !== 'object' || Array.isArray(place)) 
+  {
+    return { ok: false, reason: 'Place must be an object' };
+  }
+  
+  if (place.lng === undefined) 
+  {
+    return { ok: false, reason: 'Missing longitude' };
+  }
+  
+  if (!Number.isFinite(place.lat)) 
+  {
+    return { ok: false, reason: 'Missing or invalid latitude' };
+  }
+  
+  if (!Number.isFinite(place.lng)) 
+  {
+    return { ok: false, reason: 'Missing or invalid longitude' };
+  }
+  
+  if (typeof place.name !== 'string' || place.name.trim() === '') 
+  {
+    return { ok: false, reason: 'Missing or invalid name' };
+  }
+  
+  if (typeof place.id !== 'string' || !/^[a-z0-9-]+$/.test(place.id)) 
+  {
+    return { ok: false, reason: 'Missing or invalid ID' };
+  }
+  
+  if (!allowedCategories.has(place.category)) 
+  {
+    return { ok: false, reason: 'Missing or invalid category' };
+  }
+  return { ok: true };
 }
 
 module.exports = { loadPlaces, validatePlace };
