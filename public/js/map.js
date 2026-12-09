@@ -23,6 +23,9 @@
   var ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   var ROUTE_STYLE = { color: '#c75b12', weight: 6, opacity: 0.85 };
   var HIGHLIGHT_STYLE = { radius: 18, color: '#c75b12', weight: 4, fillOpacity: 0.15 };
+  // Dots at the two ends of a route, so it is clear which way it goes.
+  var START_STYLE = { radius: 8, color: '#ffffff', weight: 3, fillColor: '#1b7f3b', fillOpacity: 1 };
+  var END_STYLE = { radius: 8, color: '#ffffff', weight: 3, fillColor: '#a61b1b', fillOpacity: 1 };
 
   function hasPosition(place) {
     return place && Number.isFinite(place.lat) && Number.isFinite(place.lng);
@@ -40,6 +43,7 @@
     var markers = {};
     var highlight = null;
     var routeLine = null;
+    var routeEnds = [];
 
     function showPlaces(places, opts) {
       var onSelect = opts && typeof opts.onSelect === 'function' ? opts.onSelect : function () {};
@@ -72,13 +76,22 @@
     function clearRoute() {
       if (routeLine) map.removeLayer(routeLine);
       routeLine = null;
+      routeEnds.forEach(function (dot) { map.removeLayer(dot); });
+      routeEnds = [];
     }
 
     function drawRoute(route) {
       clearRoute();
       if (!route || !Array.isArray(route.points) || route.points.length === 0) return false;
       routeLine = L.polyline(route.points, ROUTE_STYLE).addTo(map);
-      if (route.points.length > 1) map.fitBounds(route.points, { padding: [40, 40] });
+      if (route.points.length > 1) {
+        var last = route.points[route.points.length - 1];
+        routeEnds = [
+          L.circleMarker(route.points[0], START_STYLE).bindTooltip('Start').addTo(map),
+          L.circleMarker(last, END_STYLE).bindTooltip('Destination').addTo(map)
+        ];
+        map.fitBounds(route.points, { padding: [40, 40] });
+      }
       else map.setView(route.points[0], FOCUS_ZOOM);
       return true;
     }

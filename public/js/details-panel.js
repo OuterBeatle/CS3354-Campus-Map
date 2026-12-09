@@ -42,6 +42,8 @@
     var onBack = options && typeof options.onBack === 'function' ? options.onBack : function () {};
     // Optional: when given, the panel shows a "Directions to here" button (UC-02 step 1).
     var onDirections = options && typeof options.onDirections === 'function' ? options.onDirections : null;
+    // Optional: when given, the panel also shows a "Directions from here" button.
+    var onDirectionsFrom = options && typeof options.onDirectionsFrom === 'function' ? options.onDirectionsFrom : null;
     var doc = container.ownerDocument;
     var titleId = (container.id || 'details') + '-title';
     var current = null;
@@ -85,11 +87,21 @@
       if (!hasText(place.address) && !hasText(place.description)) {
         container.appendChild(make('p', 'details-empty', NO_DETAILS_MESSAGE));
       }
-      if (onDirections) {
-        var directions = make('button', 'details-directions', 'Directions to here');
-        directions.type = 'button';
-        directions.addEventListener('click', function () { onDirections(current); });
-        container.appendChild(directions);
+      if (onDirections || onDirectionsFrom) {
+        var actions = make('div', 'details-actions');
+        if (onDirections) {
+          var directions = make('button', 'details-directions', 'Directions to here');
+          directions.type = 'button';
+          directions.addEventListener('click', function () { onDirections(current); });
+          actions.appendChild(directions);
+        }
+        if (onDirectionsFrom) {
+          var directionsFrom = make('button', 'details-directions-from', 'Directions from here');
+          directionsFrom.type = 'button';
+          directionsFrom.addEventListener('click', function () { onDirectionsFrom(current); });
+          actions.appendChild(directionsFrom);
+        }
+        container.appendChild(actions);
       }
       return title;
     }

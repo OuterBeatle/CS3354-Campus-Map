@@ -150,6 +150,24 @@ describe('whole app, start to finish', () => {
     expect(L.calls.lines).toHaveLength(1);
   });
 
+  test('"Directions from here" on one place, then "Directions to here" on another, draws the route', async () => {
+    const { L, $, searchFor } = await openApp();
+    await searchFor('library');
+    document.querySelector('.search-result').click();
+    $('.details-directions-from').click();
+    await settle();
+    expect($('#directions-from').value).toBe('mc');
+    expect($('.directions-prompt').textContent).toMatch(/where you are going/);
+    expect(document.activeElement).toBe($('#directions-to'));
+    await searchFor('Parking Structure 4');
+    document.querySelector('.search-result').click();
+    $('.details-directions').click();
+    await settle();
+    expect($('#directions-to').value).toBe('ps4');
+    expect($('.directions-summary').textContent).toMatch(/^About \d+ m/);
+    expect(L.calls.lines).toHaveLength(1);
+  });
+
   test('UC-02 alternate flow A1: directions to a place off the walkway network are not available', async () => {
     const { L, $ } = await openApp();
     const i = places.findIndex((p) => p.id === 'ch7');

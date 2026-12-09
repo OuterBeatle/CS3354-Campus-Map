@@ -80,6 +80,23 @@ describe('public/js/map.js', () => {
     expect(L.calls.views.pop().center).toEqual([5, 6]);
     map.clearRoute();
     expect(L.calls.lines[1].removed).toBe(true);
+  });
+
+  test('a route gets a start dot and a destination dot, which go away with the route', () => {
+    const { L, map } = setup();
+    map.drawRoute({ points: [[1, 2], [3, 4], [5, 6]] });
+    const [start, end] = L.calls.circles;
+    expect(start.latlng).toEqual([1, 2]);
+    expect(start.tooltip).toBe('Start');
+    expect(end.latlng).toEqual([5, 6]);
+    expect(end.tooltip).toBe('Destination');
+    expect(start.options.fillColor).not.toBe(end.options.fillColor);
+    map.drawRoute({ points: [[7, 8]] }); // a one-point route has no separate ends
+    expect(start.removed && end.removed).toBe(true);
+    expect(L.calls.circles).toHaveLength(2);
+    map.drawRoute({ points: [[1, 2], [3, 4]] });
+    map.clearRoute();
+    expect(L.calls.circles.slice(2).every((c) => c.removed)).toBe(true);
     expect(map.drawRoute(null)).toBe(false);
     expect(map.drawRoute({ points: [] })).toBe(false);
   });

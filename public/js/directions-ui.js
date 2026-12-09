@@ -22,7 +22,9 @@
     failed: 'Directions are not working right now. Please try again.',
     approximate: 'Approximate route along the main campus walkways. Follow posted signs on campus.',
     chooseStart: 'Now choose where you are starting from, then press "Get directions".',
-    unavailable: 'Walking directions to this place are not available yet. Choose another place, or try again later.'
+    chooseEnd: 'Now choose where you are going, then press "Get directions".',
+    unavailable: 'Walking directions to this place are not available yet. Choose another place, or try again later.',
+    unavailableFrom: 'Walking directions from this place are not available yet. Choose another place, or try again later.'
   };
 
   function create(element, options) {
@@ -59,9 +61,11 @@
     var buttons = make('div', { className: 'directions-buttons' });
     var go = make('button', { type: 'submit', className: 'directions-go' }, 'Get directions');
     var clear = make('button', { type: 'button', className: 'directions-clear' }, 'Clear route');
+    var swap = make('button', { type: 'button', className: 'directions-swap', 'aria-label': 'Swap start and destination' }, 'Swap ⇅');
     var output = make('div', { className: 'directions-output', 'aria-live': 'polite' });
 
     buttons.appendChild(go);
+    buttons.appendChild(swap);
     buttons.appendChild(clear);
     [fromLabel, fromSelect, toLabel, toSelect, buttons].forEach(function (n) { form.appendChild(n); });
     element.appendChild(heading);
@@ -96,12 +100,21 @@
       return destinationsRequest;
     }
 
-    // UC-02 steps 1 and 2: the user asked for directions to the selected place, so fill in "To"
-    // and ask for a starting place. Alternate flow A1: that place is not on the walkway network.
+    // UC-02 steps 1 and 2: the user asked for directions to (or from) the selected place, so fill in
+    // that end and ask for the other one. If the other end is already chosen, get the route straight away.
+    // Alternate flow A1: that place is not on the walkway network.
     function setDestination(place) {
+      return setEnd(place, toSelect, fromSelect, MESSAGES.chooseStart, MESSAGES.unavailable);
+    }
+
+    function setStart(place) {
+      return setEnd(place, fromSelect, toSelect, MESSAGES.chooseEnd, MESSAGES.unavailableFrom);
+    }
+
+    function setEnd(place, chosenSelect, otherSelect, promptText, unavailableText) {
       var mine = ++requestNumber;
       onClear();
-      toSelect.value = place && place.id ? place.id : '';
+      chosenSelect.value = place && place.id ? place.id : '';
       if (!doFetch) {
         showMessage(MESSAGES.failed);
         return Promise.resolve(false);
@@ -112,12 +125,15 @@
           showMessage(MESSAGES.failed);
           return false;
         }
-        if (list.indexOf(toSelect.value) === -1) {
-          showMessage(MESSAGES.unavailable);
+        if (list.indexOf(chosenSelect.value) === -1) {
+          showMessage(unavailableText);
           return false;
         }
-        showPrompt(MESSAGES.chooseStart);
-        fromSelect.focus();
+        if (otherSelect.value && otherSelect.value !== chosenSelect.value) {
+          return Promise.resolve(getDirections()).then(function () { return true; });
+        }
+        showPrompt(promptText);
+        otherSelect.focus();
         return true;
       });
     }
@@ -172,6 +188,17 @@
         });
     }
 
+    // Swaps "From" and "To"; if both are chosen, shows the route the other way straight away.
+    function swapEnds() {
+      var from = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value = from;
+      if (fromSelect.value && toSelect.value) return getDirections();
+      return Promise.resolve();
+    }
+
+    swap.addEventListener('click', function () { swapEnds(); });
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       getDirections();
@@ -191,6 +218,8 @@
       },
       getDirections: getDirections,
       setDestination: setDestination,
+      setStart: setStart,
+      swap: swapEnds,
       clear: clearRoute,
       element: element
     };

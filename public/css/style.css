@@ -55,7 +55,7 @@ a { color: #0b5d3b; }
 .sidebar .directions-go:hover { background: #0f3626; }
 .directions-message { color: #a61b1b; font-weight: 600; }
 .directions-prompt { font-weight: 600; }
-.details-directions { margin-top: 0.75rem; }
+.details-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .directions-summary { font-weight: 600; margin-bottom: 0.25rem; }
 .directions-steps { margin: 0; padding-left: 1.25rem; font-size: 0.9rem; }
 .directions-steps li + li { margin-top: 0.25rem; }

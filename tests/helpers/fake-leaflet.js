@@ -52,7 +52,7 @@ function createFakeLeaflet() {
       return marker;
     },
     circleMarker(latlng, options) {
-      const c = layer('circle', { latlng, options });
+      const c = layer('circle', { latlng, options, bindTooltip(text) { this.tooltip = text; return this; } });
       calls.circles.push(c);
       return c;
     },

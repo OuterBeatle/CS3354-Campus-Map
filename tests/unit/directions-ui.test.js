@@ -135,6 +135,64 @@ describe('public/js/directions-ui.js', () => {
     });
   });
 
+  describe('setStart: directions from the selected place', () => {
+    const answers = (list) => (url) => (url === '/api/route/destinations' ? reply(200, list) : reply(200, ROUTE));
+
+    test('fills in "From", asks where the user is going and focuses "To"', async () => {
+      const { ui, $, onClear } = setup(answers(['mc', 'ecss']));
+      await expect(ui.setStart(PLACES[0])).resolves.toBe(true);
+      expect($('#directions-from').value).toBe('mc');
+      expect($('.directions-prompt').textContent).toBe(DirectionsUI.MESSAGES.chooseEnd);
+      expect(document.activeElement).toBe($('#directions-to'));
+      expect(onClear).toHaveBeenCalled();
+    });
+
+    test('says directions are not available from a place off the walkway network', async () => {
+      const { ui, $ } = setup(answers(['ecss']));
+      await expect(ui.setStart(PLACES[0])).resolves.toBe(false);
+      expect($('.directions-message').textContent).toBe(DirectionsUI.MESSAGES.unavailableFrom);
+    });
+
+    test('"from here" then "to here" on another place gets the route straight away', async () => {
+      const { ui, fetch, onRoute } = setup(answers(['mc', 'ecss']));
+      await ui.setStart(PLACES[1]);
+      expect(onRoute).not.toHaveBeenCalled();
+      await expect(ui.setDestination(PLACES[0])).resolves.toBe(true);
+      expect(fetch).toHaveBeenLastCalledWith('/api/route?from=' + PLACES[1].id + '&to=' + PLACES[0].id);
+      expect(onRoute).toHaveBeenCalledWith(ROUTE);
+    });
+
+    test('choosing the same place for both ends just asks for the other end again', async () => {
+      const { ui, $, onRoute } = setup(answers(['mc', 'ecss']));
+      await ui.setStart(PLACES[0]);
+      await ui.setDestination(PLACES[0]);
+      expect(onRoute).not.toHaveBeenCalled();
+      expect($('.directions-prompt').textContent).toBe(DirectionsUI.MESSAGES.chooseStart);
+    });
+  });
+
+  test('Swap switches "From" and "To" and shows the route the other way', async () => {
+    const { ui, $, fetch, onRoute, pick } = setup();
+    pick('ecss', 'mc');
+    $('.directions-swap').click();
+    expect($('#directions-from').value).toBe('mc');
+    expect($('#directions-to').value).toBe('ecss');
+    await ui.swap(); // and back again
+    expect(fetch).toHaveBeenLastCalledWith('/api/route?from=ecss&to=mc');
+    expect(onRoute).toHaveBeenCalled();
+    expect($('.directions-swap').getAttribute('aria-label')).toBe('Swap start and destination');
+    expect($('.directions-swap').type).toBe('button');
+  });
+
+  test('Swap with only one end chosen just moves it, without asking for a route', async () => {
+    const { ui, $, fetch } = setup();
+    $('#directions-from').value = 'ecss';
+    await ui.swap();
+    expect($('#directions-from').value).toBe('');
+    expect($('#directions-to').value).toBe('ecss');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   test('Clear route empties the panel and tells the map', async () => {
     const { ui, $, onClear, pick } = setup();
     pick('ecss', 'mc');

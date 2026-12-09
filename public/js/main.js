@@ -60,7 +60,8 @@
         details.hide();
         search.showResults();
       },
-      onDirections: function (place) { directions.setDestination(place); } // UC-02 starts from the selected place
+      onDirections: function (place) { directions.setDestination(place); }, // UC-02 starts from the selected place
+      onDirectionsFrom: function (place) { directions.setStart(place); }
     });
     directions = env.DirectionsUI.create(doc.getElementById('directions'), {
       onRoute: function (route) { map.drawRoute(route); },
