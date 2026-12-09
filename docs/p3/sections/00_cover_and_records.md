@@ -38,7 +38,7 @@ CE/CS/SE 3354 Software Engineering, Fall 2026
 |---|---|---|---|
 | Riven Amdal | TODO | TODO: commit hashes | github.com/OuterBeatle/CS3354-Campus-Map |
 | Arsh Heer | TODO | TODO: commit hashes | github.com/OuterBeatle/CS3354-Campus-Map |
-| Cyril Canete | TODO | TODO: commit hashes | github.com/OuterBeatle/CS3354-Campus-Map |
+| Cyril Canete (`cyrilcanete`) | Part B campus dataset (`server/data/places.json`), loader and validation (`server/database.js`), and 13 database tests (`tests/unit/database.test.js`). | Commit `c879581`, PR #1. Teammate review pending. | [Implementation commit](https://github.com/OuterBeatle/CS3354-Campus-Map/commit/c879581) · [PR #1](https://github.com/OuterBeatle/CS3354-Campus-Map/pull/1) |
 | Michael Dezeeuw | TODO | TODO: commit hashes | github.com/OuterBeatle/CS3354-Campus-Map |
 | Kaylee Vo | Part C: search and filter (`server/search.js`, `server/routes/search.js`, `public/js/search-ui.js`, `tests/unit/search.test.js`), §7 demo plan, demo slides. TODO: confirm | `f7a7879`; TODO: later commits | github.com/OuterBeatle/CS3354-Campus-Map |
 | Jay Windisch | Part A: project setup and README; details panel (`public/js/details-panel.js`, `public/css/details-panel.css`) and its tests; server and page wiring (`server/app.js`, `server/index.js`, `public/js/main.js`); report build script (`scripts/combine-sections.js`); §0 to §0.3, §1, §3, Appendix C. TODO: confirm | `85a6963`, `51254ed`; TODO: later commits | github.com/OuterBeatle/CS3354-Campus-Map |
