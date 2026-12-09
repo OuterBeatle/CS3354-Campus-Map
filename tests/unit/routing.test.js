@@ -110,6 +110,68 @@ describe('server/routing.js', () => {
     fs.writeFileSync(file, '{}');
     expect(loadWalkways(file)).toEqual({ nodes: [], edges: [] });
   });
+
+  // A bent path from p to q (via two bends), a shortcut road p-q that costs double, and a named
+  // path q-r-s that keeps the same name, so it should read as one step.
+  const bent = {
+    nodes: [
+      { id: 'p', lat: 32.9860, lng: -96.7500 },
+      { id: 'q', lat: 32.9870, lng: -96.7500 },
+      { id: 'r', lat: 32.9870, lng: -96.7490 },
+      { id: 's', lat: 32.9880, lng: -96.7480 },
+    ],
+    edges: [
+      { from: 'p', to: 'q', via: [[32.9862, -96.7502], [32.9868, -96.7502]] },
+      { from: 'p', to: 'q', cost: 2 },
+      { from: 'q', to: 'r', name: 'Main Mall' },
+      { from: 'r', to: 's', name: 'Main Mall' },
+    ],
+  };
+
+  test('the line follows the bends of a path, and the distance counts them', () => {
+    const route = shortestRoute({ nodes: bent.nodes, edges: [bent.edges[0]] }, 'p', 'q');
+    expect(route.points).toEqual([[32.9860, -96.7500], [32.9862, -96.7502], [32.9868, -96.7502], [32.9870, -96.7500]]);
+    expect(route.distanceMeters).toBeGreaterThan(Math.round(distanceMeters(bent.nodes[0], bent.nodes[1])));
+  });
+
+  test('a road with a higher cost is only used when it saves enough distance', () => {
+    // The bent path is a little longer than the straight road, but the road counts double.
+    expect(shortestRoute(bent, 'p', 'q').points).toHaveLength(4);
+    const cheapRoad = { nodes: bent.nodes, edges: [bent.edges[0], { from: 'p', to: 'q', cost: 1 }] };
+    expect(shortestRoute(cheapRoad, 'p', 'q').points).toHaveLength(2);
+  });
+
+  test('a run of edges on the same named path is one step', () => {
+    const route = shortestRoute(bent, 'q', 's');
+    expect(route.steps).toHaveLength(3);
+    expect(route.steps[1]).toMatch(/^Walk east about \d+ m along Main Mall toward s\.$/);
+  });
+
+  test('a turn starts a new step, and a short first piece joins the next step', () => {
+    const turn = {
+      nodes: [
+        { id: 'a', lat: 32.98600, lng: -96.75000 },
+        { id: 'b', lat: 32.98610, lng: -96.75000 }, // about 11 m north: too short to read out
+        { id: 'c', lat: 32.98610, lng: -96.74800 }, // then about 190 m east
+        { id: 'd', lat: 32.98800, lng: -96.74800 }, // then about 210 m north
+      ],
+      edges: [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'c', to: 'd' }],
+    };
+    const names = new Map([['c', { name: 'the Plaza' }]]);
+    const route = shortestRoute(turn, 'a', 'd', names);
+    expect(route.steps).toHaveLength(4);
+    expect(route.steps[1]).toMatch(/^Walk east about \d+ m toward the Plaza\.$/);
+    expect(route.steps[2]).toMatch(/^Walk north about \d+ m toward d\.$/);
+  });
+
+  test('routes on the real network are not much longer than the straight line', () => {
+    const byId = new Map(realWalkways.nodes.map((n) => [n.id, n]));
+    [['ecss', 'mc'], ['ps4', 'mc'], ['ecsn', 'ecss'], ['ssb', 'jsom-starbucks']].forEach(([from, to]) => {
+      const route = shortestRoute(realWalkways, from, to);
+      expect(route.points.length).toBeGreaterThan(5); // follows the paths, not one straight line
+      expect(route.distanceMeters / distanceMeters(byId.get(from), byId.get(to))).toBeLessThan(1.8);
+    });
+  });
 });
 
 describe('GET /api/route', () => {

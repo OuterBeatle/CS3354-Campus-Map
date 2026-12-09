@@ -7,7 +7,7 @@
 const express = require('express');
 const { shortestRoute } = require('../routing');
 
-const NO_ROUTE = 'No walking route found between these places. Our walkway map only covers the main buildings so far.';
+const NO_ROUTE = 'No walking route found between these places. Our walkway map only covers the main campus so far.';
 
 module.exports = function routeRouter(places, walkways) {
   const router = express.Router();
