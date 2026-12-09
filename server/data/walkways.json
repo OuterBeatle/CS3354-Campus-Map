@@ -1,4 +1,39 @@
 {
-  "nodes": [],
-  "edges": []
+  "_note": "Small walkway network for the main buildings (team decision 3). Junction points are approximate, placed by hand from the UTD campus map and OpenStreetMap; they are not surveyed paths. Canyon Creek Heights (ch7) is not connected yet, which is what the 'no route found' case (FR-11) shows.",
+  "nodes": [
+    { "id": "ecss", "lat": 32.98616, "lng": -96.75036 },
+    { "id": "ecsn", "lat": 32.98688, "lng": -96.75036 },
+    { "id": "slc", "lat": 32.98819, "lng": -96.7504 },
+    { "id": "mc", "lat": 32.98693, "lng": -96.74763 },
+    { "id": "jsom-starbucks", "lat": 32.98463, "lng": -96.7478 },
+    { "id": "ssb", "lat": 32.9859, "lng": -96.74884 },
+    { "id": "vc", "lat": 32.99046, "lng": -96.75081 },
+    { "id": "ps1", "lat": 32.98599, "lng": -96.74546 },
+    { "id": "ps4", "lat": 32.98613, "lng": -96.753 },
+    { "id": "j-ecs-west", "name": "the walkway west of the ECS buildings", "lat": 32.9864, "lng": -96.7518 },
+    { "id": "j-ecs-east", "name": "the walkway east of the ECS buildings", "lat": 32.9866, "lng": -96.7495 },
+    { "id": "j-slc-north", "name": "Rutford Avenue north of SLC", "lat": 32.9893, "lng": -96.7506 },
+    { "id": "j-mall", "name": "the main mall", "lat": 32.98645, "lng": -96.7485 },
+    { "id": "j-jsom-north", "name": "the walkway north of JSOM", "lat": 32.9852, "lng": -96.748 },
+    { "id": "j-library-east", "name": "the walkway east of the library", "lat": 32.9865, "lng": -96.7464 }
+  ],
+  "edges": [
+    { "from": "ecss", "to": "ecsn" },
+    { "from": "ecss", "to": "j-ecs-west" },
+    { "from": "ecsn", "to": "j-ecs-west" },
+    { "from": "j-ecs-west", "to": "ps4" },
+    { "from": "ecss", "to": "j-ecs-east" },
+    { "from": "ecsn", "to": "j-ecs-east" },
+    { "from": "ecsn", "to": "slc" },
+    { "from": "slc", "to": "j-slc-north" },
+    { "from": "j-slc-north", "to": "vc" },
+    { "from": "j-ecs-east", "to": "j-mall" },
+    { "from": "ssb", "to": "j-mall" },
+    { "from": "mc", "to": "j-mall" },
+    { "from": "j-mall", "to": "j-jsom-north" },
+    { "from": "ssb", "to": "j-jsom-north" },
+    { "from": "j-jsom-north", "to": "jsom-starbucks" },
+    { "from": "mc", "to": "j-library-east" },
+    { "from": "j-library-east", "to": "ps1" }
+  ]
 }
