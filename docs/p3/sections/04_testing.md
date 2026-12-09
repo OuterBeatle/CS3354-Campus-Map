@@ -41,7 +41,7 @@ All tests are in `tests/`. "Unit" tests run one module; "API" tests send real HT
 | T8 | `validatePlace` (unit) | missing or wrongly typed fields are rejected | QR-06; FR-13 | Pass |
 | T9 | `findShortestPath` on a square graph (unit) | takes the diagonal, not the two sides | FR-10; Dijkstra's algorithm (worked by hand) | Pass |
 | T10 | no path, unknown id, same place (unit) | `null`, `null`, a one-point route | FR-11; UC-02 alternate flow | Pass |
-| T11 | the real `walkways.json` (unit) | the main buildings connect and every node has a position | FR-10 | Pass |
+| T11 | the real `walkways.json` (unit) | the main buildings connect, every node has a position, routes follow the paths and are less than 1.8 times the straight-line distance | FR-10 | Pass |
 | T12 | `GET /api/route` (API) | 200 with steps · 404 "no route" · 400 bad input | FR-10; FR-11 | Pass |
 | T13 | search box messages (unit, jsdom) | server message shown; "no results" message; empty Enter shows a message without calling the server | QR-05; FR-08 | Pass |
 | T14 | Clear button (unit, jsdom) | box, list and category emptied; focus back in the box | FR-07 | Pass |
@@ -62,36 +62,36 @@ All tests are in `tests/`. "Unit" tests run one module; "API" tests send real HT
 | T29 | E2E UC-02 from a selected place | pick the library, "Directions to here", choose Parking Structure 4: route summary and line on the map | UC-02 steps 0 to 4 | Pass |
 | T30 | destination off the network (API + E2E) | `/api/route/destinations` leaves out CH7; asking for directions to CH7 says they are not available | UC-02 alternate flow A1 | Pass |
 | T31 | empty category (unit, jsdom) | a category with no places suggests choosing another category | UC-03 alternate flow A1; FR-08 | Pass |
-| T32 | 20 fresh page loads in headless Edge (`npm run check:browser`) | at least 18 of 20 have every marker drawn and the search box ready within 5 s | QR-02 | Pass: 20 of 20, median 151 ms, slowest 248 ms |
+| T32 | 20 fresh page loads in headless Edge (`npm run check:browser`) | at least 18 of 20 have every marker drawn and the search box ready within 5 s | QR-02 | Pass: 20 of 20, median 160 ms, slowest 248 ms |
 | T33 | page at 360 px and 1280 px in headless Edge (`npm run check:browser`) | page no wider than the window; map, search box and details have size and fit on screen after a search and a pick | QR-03; QAS-02 | Pass |
 
 ## 4.4 Results
 
 | | |
 |---|---|
-| Tests written / passing / failing | 154 / 154 / 0 in 11 Jest files (`npm test` on branch p3/integration, 9 Dec 2026), plus the two browser checks T32 and T33 |
-| How the suite is run | `npm test` (all tests); `npm run test:coverage` (with coverage); `npm run test:mutation` (Stryker mutation testing, about 12 minutes); `npm run check:browser` (T32 and T33; needs Edge or Chrome) |
+| Tests written / passing / failing | 170 / 170 / 0 in 11 Jest files (`npm test` on branch p3/integration, 9 Dec 2026), plus the two browser checks T32 and T33 |
+| How the suite is run | `npm test` (all tests); `npm run test:coverage` (with coverage); `npm run test:mutation` (Stryker mutation testing, about 30 minutes); `npm run check:browser` (T32 and T33; needs Edge or Chrome) |
 | Any test that is flaky, and why | None seen. T19 measures time, so a very slow computer could fail it; its limit is the 2 s in QR-01, far above the few milliseconds it takes |
-| Defects these tests actually found | TODO: list any real bug a test caught and the commit that fixed it |
+| Defects these tests actually found | No test caught a bug in code that was already committed; the tests were written alongside the code and failed first while it was being built. Two real defects were found by running the app and now have tests or checks: (1) a second copy of the server printed "running" and quit when port 3000 was busy, leaving an old server answering (fixed in `cf6127d`); (2) the route line cut across buildings because the hand-drawn walkway map was too coarse, fixed by building it from OpenStreetMap footpaths, with T11 now checking that a real route is no more than 1.8 times the straight-line distance |
 
 ## 4.5 Two numbers, not one
 
 | Measure | Value | What it does and does not tell a reader |
 |---|---|---|
-| Statement coverage | 97.1% (637 of 656) | Almost every line runs during the tests. It does not say whether the tests check what those lines did |
-| Branch coverage | 89.5% (349 of 390) | Most if/else paths run. The gaps are mostly "no fetch available" and "no Leaflet" fallbacks |
-| Mutation score (Stryker) | 77.3% (1,102 of 1,426 mutants killed or timed out, 324 survived; 16 more could not run) | When the code is changed on purpose, the tests notice about three times in four. Most survivors change message wording or CSS class names that no test reads exactly |
+| Statement coverage | 97.6% (718 of 736) | Almost every line runs during the tests. It does not say whether the tests check what those lines did |
+| Branch coverage | 90.9% (399 of 439) | Most if/else paths run. The gaps are mostly "no fetch available" and "no Leaflet" fallbacks |
+| Mutation score (Stryker) | 77.6% (1,244 of 1,604 mutants killed or timed out, 360 survived; 16 more could not run) | When the code is changed on purpose, the tests notice about three times in four. Most survivors change message wording or CSS class names that no test reads exactly |
 | Our one-sentence reading of the pair | | The tests run nearly all the code, but about a quarter of small changes still pass, so the suite is strong on behaviour and weaker on exact text and styling |
 
 ## 4.6 What this suite cannot catch
 
-A building put in the wrong place on the map. The positions in `server/data/places.json` and `server/data/walkways.json` were typed by hand from UTD's public campus map, and every test reads the same files. If ECSS were placed 200 m too far north, the search, the details panel and the route finder would all agree with the mistake and every test would still pass. Only a person comparing the map with the real campus would notice. The same goes for the walking junctions, which are approximate. The suite also cannot see slow or missing OpenStreetMap tiles, because Leaflet is faked in the tests.
+A building put in the wrong place on the map. The positions in `server/data/places.json` were typed by hand from UTD's public campus map, and `server/data/walkways.json` comes from OpenStreetMap, and every test reads the same files. If ECSS were placed 200 m too far north, the search, the details panel and the route finder would all agree with the mistake and every test would still pass. Only a person comparing the map with the real campus would notice. The same goes for the footpaths, which are only as good as the OpenStreetMap data. The suite also cannot see slow or missing OpenStreetMap tiles, because Leaflet is faked in the tests.
 
 ## 4.7 Known defects and limitations
 
 | ID | What is wrong | Effect on the user | Why it is still here |
 |---|---|---|---|
 | D1 | Walking routes only cover 9 main places; other buildings (for example CH7) have no path | The user gets "No walking route found" for those buildings | Mapping every path by hand was more than three people could do in time; the message (FR-11) says why |
-| D2 | Walkway junctions are approximate, not surveyed | The line on the map can cut across grass or a building corner; distances are estimates | Same as D1; the directions panel says the route is approximate |
+| D2 | Walkway junctions were placed by hand (fixed) | The line on the map cut across grass and buildings. Fixed by building `walkways.json` from OpenStreetMap footpaths; the line now only crosses a building between its marker and the nearest path | Same as D1; the directions panel says the route is approximate |
 | D3 | Staff cannot add a place (FR-12) | New buildings need someone to edit `places.json` | Dropped from scope (§2.2) |
 | D4 | The browser checks (T32, T33) are not part of `npm test` | Someone has to run them on purpose | They need Edge or Chrome installed, which a clean clone may not have |
