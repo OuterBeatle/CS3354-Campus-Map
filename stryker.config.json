@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "Mutation testing (Part F). Run with: npm run test:mutation. The HTML report goes to reports/mutation/.",
+  "testRunner": "jest",
+  "packageManager": "npm",
+  "mutate": [
+    "server/**/*.js",
+    "public/js/**/*.js",
+    "!server/index.js"
+  ],
+  "coverageAnalysis": "off",
+  "reporters": [
+    "clear-text",
+    "progress",
+    "html"
+  ],
+  "htmlReporter": {
+    "fileName": "reports/mutation/index.html"
+  },
+  "concurrency": 4,
+  "timeoutMS": 10000,
+  "tempDirName": ".stryker-tmp",
+  "jest": {
+    "projectType": "custom",
+    "configFile": "package.json",
+    "config": {
+      "testPathIgnorePatterns": [
+        "/node_modules/"
+      ]
+    }
+  }
+}
