@@ -8,7 +8,8 @@ Owner: Jay Windisch. Everyone records their own part; Jay stitches the video tog
 - **Part 2, each member (about 2 minutes each):** each person, in their own voice, on their own contribution. These replace the in-class questions.
 - Every demo needs **one scenario working end to end**, linked to **a requirement, a design element, the code and a test**, and needs to **name our real limitations**.
 - Camera on or off is your choice. Record as many takes as you like.
-- **Due Fri 11 Dec, 11:59 PM**, together with the report. The video goes on **OneDrive or UT Dallas Box**, shared so that **anyone at UT Dallas can open it**, and the link goes on **the first page of the P3 PDF**. The repository's **main branch** is what gets graded.
+- **Due Fri 11 Dec, 11:59 PM**, together with the report. The video link goes on **the first page of the P3 PDF**, and anyone at UT Dallas must be able to open it. The repository's **main branch** is what gets graded.
+- **We keep everything on GitHub.** Clips go on a draft release, and the final video goes on the `P3` release (the repo is public, so anyone can open it). The professor's announcement names OneDrive or UT Dallas Box for the link, so we either confirm with Dr. Seker that a GitHub release link is fine or also post a Box copy.
 - The demonstration is 18 of P3's 100 points; the report is 82.
 
 ## Running order (about 12 to 13 minutes)
@@ -29,7 +30,7 @@ Slides: `docs/p3/slides/CampusCompass_P3_Video.pptx` (Arsh's deck, updated with 
 3. Record with whatever you like: Windows Game Bar (Win+Alt+R), OBS, or a Teams or Zoom meeting with only you in it. Camera optional.
 4. Use a headset or quiet room. Do a 5-second test and listen back before the real take.
 5. Leave a second of silence at the start and end so the cuts are clean.
-6. Export as MP4 and put it in the shared OneDrive folder Jay posts in Discord, with the file name above.
+6. Export as MP4 with the file name above and upload it to the draft release **"P3 video clips (team uploads)"**: on GitHub open **Releases**, click the pencil (edit) on the draft, drag the file into "Attach binaries", then **Update release**. Files up to 2 GB are fine. Don't commit video files to the repository.
 
 ## Segment 2: Cyril, Part B (about 2 minutes)
 
@@ -118,7 +119,7 @@ Show while talking: the details panel, `public/js/main.js`, the test run (`npm t
 
 - [ ] The "video" email went to Dr. Seker by 6 Dec. (If it didn't, email now and explain.)
 - [ ] PR #1 and PR #2 merged into **main**, final commit tagged `P3`, hash on the cover.
-- [ ] Video uploaded to OneDrive or UTD Box, shared with **anyone at UT Dallas**, link on page 1 of the PDF (cover table).
+- [ ] Final video attached to the `P3` GitHub release, and that release link on page 1 of the PDF (cover table). Dr. Seker OK with a GitHub link (or a Box copy posted too).
 - [ ] Every member's §8 and §9 is in; what each person says in their segment matches their §8.
 - [ ] Appendix B (clean clone) done by someone other than Jay.
 - [ ] Go through the checklist near the end of the professor's clinic slides.
