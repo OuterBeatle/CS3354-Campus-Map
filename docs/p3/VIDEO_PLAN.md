@@ -16,7 +16,8 @@ Owner: Jay Windisch. Everyone records their own part; Jay stitches the video tog
 
 | # | Segment | Who | Length | File name to send |
 |---|---|---|---|---|
-| 1 | Team: project and working demo (slides 1 to 10 plus the live app) | Jay | 6 to 7 min | `1_team_jay.mp4` |
+| 1a | Team: slides 1 to 5, including the live demo on slide 5 | Arsh | about 4 min | `1a_team_arsh.mp4` |
+| 1b | Team: slides 6 to 10 | Cyril | about 2½ min | `1b_team_cyril.mp4` |
 | 2 | Part B: campus data | Cyril | about 2 min | `2_cyril.mp4` |
 | 3 | Part D: routing | Arsh | about 2 min | `3_arsh.mp4` |
 | 4 | Part A plus the parts Jay picked up | Jay | about 2 to 2½ min | `4_jay.mp4` |
@@ -58,9 +59,9 @@ No script needed. Cover these:
 - **The slides:** you made the deck.
 - **One thing you got wrong and fixed** (from your §8), and **where to verify it:** your commits (`f87da0b` and the earlier uploads) and §6.
 
-## Segment 1: Jay, team part (script, about 6½ to 7 minutes)
+## Segment 1: team part (script, about 6½ to 7 minutes)
 
-Actions are in brackets. Lines marked *(cut if long)* can go if the take runs over 7 minutes.
+Arsh records slides 1 to 5 and Cyril records slides 6 to 10 (team decision, 9 Dec). Jay wrote this script as a guide; use your own words. The same text is in the slide speaker notes. Actions are in brackets. Lines marked *(cut if long)* can go if the take runs over 7 minutes.
 
 **[Slide 1: title] (0:20)**
 "Hi, we're Team 11 from section 003, and this is CampusCompass, a campus map for UT Dallas. I'm Jay. I'll walk through the project and a working demo, and then each of us will talk about our own part."
