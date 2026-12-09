@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Owner: Part E (the map and main page). Part A made the starting version. -->
+<!-- Owner: Part E (the map and main page). Part A made the starting version; Jay finished it after Part E was left open. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -12,8 +12,10 @@
 <body>
   <header class="app-header">
     <h1>CampusCompass</h1>
+    <p class="app-tagline">Find places on the UT Dallas campus</p>
   </header>
 
+  <noscript><p class="noscript">CampusCompass needs JavaScript turned on.</p></noscript>
   <main class="layout">
     <aside class="sidebar">
       <!-- Part C fills this in (public/js/search-ui.js) -->
@@ -24,12 +26,12 @@
       <section id="directions" aria-label="Walking directions"></section>
     </aside>
     <!-- Part E fills this in (public/js/map.js) -->
-    <div id="map" class="map" aria-label="Campus map"></div>
+    <div id="map" class="map" role="region" aria-label="Campus map"></div>
   </main>
 
   <footer class="app-footer">
-    <!-- TODO (Part E): data credit, for example
-         "Place information from the UTD public campus map. Map data © OpenStreetMap contributors." (FR-14) -->
+    <p>Place information typed from the <a href="https://services.utdallas.edu/download/Parking_Map.pdf">UT Dallas public campus map</a>.
+      Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
   </footer>
 
   <script src="/vendor/leaflet/leaflet.js"></script>

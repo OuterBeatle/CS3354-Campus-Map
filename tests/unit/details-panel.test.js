@@ -196,3 +196,52 @@ describe('loading as a plain browser script', () => {
     expect(typeof window.DetailsPanel.create).toBe('function');
   });
 });
+
+describe('"Directions to here" (UC-02 step 1)', () => {
+  test('is left out when no onDirections function is given', () => {
+    panel.show(ECSS);
+    expect(container.querySelector('.details-directions')).toBeNull();
+  });
+
+  test('calls onDirections with the place being shown', () => {
+    const onDirections = jest.fn();
+    panel = DetailsPanel.create(container, { onBack, onDirections });
+    panel.show(ECSS);
+    const button = container.querySelector('.details-directions');
+    expect(button.textContent).toBe('Directions to here');
+    expect(button.type).toBe('button');
+    button.click();
+    expect(onDirections).toHaveBeenCalledWith(ECSS);
+  });
+});
+
+describe('"Directions from here"', () => {
+  test('is left out when no onDirectionsFrom function is given', () => {
+    panel = DetailsPanel.create(container, { onBack, onDirections: jest.fn() });
+    panel.show(ECSS);
+    expect(container.querySelector('.details-directions-from')).toBeNull();
+    expect(container.querySelector('.details-actions .details-directions')).not.toBeNull();
+  });
+
+  test('calls onDirectionsFrom with the place being shown, next to "Directions to here"', () => {
+    const onDirections = jest.fn();
+    const onDirectionsFrom = jest.fn();
+    panel = DetailsPanel.create(container, { onBack, onDirections, onDirectionsFrom });
+    panel.show(ECSS);
+    const buttons = container.querySelectorAll('.details-actions button');
+    expect([...buttons].map((b) => b.textContent)).toEqual(['Directions to here', 'Directions from here']);
+    buttons[1].click();
+    expect(onDirectionsFrom).toHaveBeenCalledWith(ECSS);
+    expect(onDirections).not.toHaveBeenCalled();
+    expect(buttons[1].type).toBe('button');
+  });
+
+  test('works on its own without "Directions to here"', () => {
+    const onDirectionsFrom = jest.fn();
+    panel = DetailsPanel.create(container, { onBack, onDirectionsFrom });
+    panel.show(ECSS);
+    expect(container.querySelector('.details-directions')).toBeNull();
+    container.querySelector('.details-directions-from').click();
+    expect(onDirectionsFrom).toHaveBeenCalledWith(ECSS);
+  });
+});

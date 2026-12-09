@@ -13,8 +13,9 @@ CE/CS/SE 3354 Software Engineering, Fall 2026
 | Team number and section | Team 11, section .003 |
 | Team members (name · net ID) | Riven Amdal · RTA230000<br>Arsh Heer · ASH230010<br>Cyril Canete · CCC220007<br>Michael Dezeeuw · MGD220000<br>Kaylee Vo · KPV220001<br>Jay Windisch · DAL887067 |
 | Repository URL | <https://github.com/OuterBeatle/CS3354-Campus-Map> |
-| Release tag or final commit hash | TODO: tag the final commit `P3` on 9 Dec and put the hash here |
-| Demonstration slot | TODO: date and time of our slot |
+| Release tag or final commit hash | TODO: after PR #2 is merged into main, tag that commit `P3` and put the hash here |
+| Demonstration | Recorded video, linked below |
+| Demonstration video (anyone at UT Dallas can open) | TODO: UT Dallas OneDrive link to the final video (shared with people at UT Dallas) |
 | Document version | 2.0 |
 | Date | 9 December 2026 |
 
@@ -41,13 +42,13 @@ CE/CS/SE 3354 Software Engineering, Fall 2026
 | Cyril Canete (`cyrilcanete`) | Part B campus dataset (`server/data/places.json`), loader and validation (`server/database.js`), and 13 database tests (`tests/unit/database.test.js`). | Commit `c879581`, PR #1. Teammate review pending. | [Implementation commit](https://github.com/OuterBeatle/CS3354-Campus-Map/commit/c879581) · [PR #1](https://github.com/OuterBeatle/CS3354-Campus-Map/pull/1) |
 | Michael Dezeeuw | TODO | TODO: commit hashes | github.com/OuterBeatle/CS3354-Campus-Map |
 | Kaylee Vo | Part C: search and filter (`server/search.js`, `server/routes/search.js`, `public/js/search-ui.js`, `tests/unit/search.test.js`), §7 demo plan, demo slides. TODO: confirm | `f7a7879`; TODO: later commits | github.com/OuterBeatle/CS3354-Campus-Map |
-| Jay Windisch | Part A: project setup and README; details panel (`public/js/details-panel.js`, `public/css/details-panel.css`) and its tests; server and page wiring (`server/app.js`, `server/index.js`, `public/js/main.js`); report build script (`scripts/combine-sections.js`); §0 to §0.3, §1, §3, Appendix C. TODO: confirm | `85a6963`, `51254ed`; TODO: later commits | github.com/OuterBeatle/CS3354-Campus-Map |
+| Jay Windisch | Part A: project setup and README; details panel (`public/js/details-panel.js`, `public/css/details-panel.css`) and its tests; server and page wiring (`server/app.js`, `server/index.js`, `public/js/main.js`); report build script (`scripts/combine-sections.js`). Joined all parts on `p3/integration` and built the parts no one had taken: search (`server/search.js`, `public/js/search-ui.js`), map (`public/js/map.js`), directions screen and walkway map (`public/js/directions-ui.js`, `scripts/build-walkways.mjs`), end-to-end tests, mutation testing and browser checks. Report: §0 to §0.3, §1, §3, Appendix C; drafts of §2 and §4 to §7 for their owners. | `85a6963`, `51254ed`, `e75b3e0`, `51ca0d5`, `9baf69e`, `4d5fab4`, `50bea4a`, `01b4a25`, `cf6127d`; [PR #2](https://github.com/OuterBeatle/CS3354-Campus-Map/pull/2) | github.com/OuterBeatle/CS3354-Campus-Map |
 
 ## 0.3 Where your evidence lives
 
 | | |
 |---|---|
 | Repository URL (code, tests, diagram sources) | <https://github.com/OuterBeatle/CS3354-Campus-Map> |
-| Access: public, or instructor has read access? | TODO: confirm the repository is public, or that the instructor has read access |
+| Access: public, or instructor has read access? | Public (checked 9 Dec 2026) |
 | Document collaboration platform, if not Git | None. The report is written as Markdown files in `docs/p3/sections/` in the same repository, so every section has commit history. |
 | Appendix A supplied? | Not needed, because the report was written in Git. |

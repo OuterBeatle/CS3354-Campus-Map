@@ -45,7 +45,7 @@
   /** env is the browser window in real use, or a fake one in tests. */
   async function start(env) {
     var doc = env.document;
-    var map, search, details;
+    var map, search, details, directions;
 
     function selectPlace(place) {
       map.focusPlace(place);
@@ -59,9 +59,11 @@
       onBack: function () {
         details.hide();
         search.showResults();
-      }
+      },
+      onDirections: function (place) { directions.setDestination(place); }, // UC-02 starts from the selected place
+      onDirectionsFrom: function (place) { directions.setStart(place); }
     });
-    var directions = env.DirectionsUI.create(doc.getElementById('directions'), {
+    directions = env.DirectionsUI.create(doc.getElementById('directions'), {
       onRoute: function (route) { map.drawRoute(route); },
       onClear: function () { map.clearRoute(); }
     });

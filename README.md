@@ -1,6 +1,6 @@
 # CampusCompass (CS3354 Team 11)
 
-CampusCompass is a web app for finding places on the UTD campus. You can search by name or keyword and filter by category, such as academic buildings, dining, parking, and libraries. Walking directions cover a few main buildings. Staff editing of location data was dropped (see report §2).
+CampusCompass is a web app for finding places on the UTD campus. You can search by name or keyword and filter by category, such as academic buildings, dining, parking, and libraries. From any place you can get walking directions to or from another place, drawn on the map along real footpaths across the main campus. Staff editing of location data was dropped (see report §2).
 
 ## Team
 
@@ -22,6 +22,8 @@ No database, API keys, or build step are needed. npm installs the exact versions
 | jest | 30.5.2 | tests |
 | jest-environment-jsdom | 30.5.2 | tests for the browser code |
 | supertest | 7.3.2 | tests for the server |
+| @stryker-mutator/core | 10.1.1 | mutation testing |
+| @stryker-mutator/jest-runner | 10.1.1 | runs Jest inside Stryker |
 
 ## Install
 
@@ -55,6 +57,23 @@ npm run test:coverage
 
 The summary table prints in the terminal, and the full report is in `coverage/lcov-report/index.html`.
 
+Other checks:
+
+| Command | What it does |
+|---|---|
+| `npm run test:mutation` | Stryker mutation testing (about 30 minutes); report in `reports/mutation/` |
+| `npm run check:browser` | Opens the app in headless Edge or Chrome 20 times and checks load time (QR-02) and the 360 px and 1280 px layouts (QR-03). Needs Edge or Chrome installed |
+
+## Rebuild the walkway map
+
+`server/data/walkways.json` is made from OpenStreetMap footpaths. To rebuild it, for example after adding a place to `server/data/places.json`:
+
+```
+node scripts/build-walkways.mjs
+```
+
+This downloads the paths for the main campus from the OpenStreetMap Overpass API and joins every place to its nearest paths. Restart the server afterwards.
+
 ## Settings not stored in the repo
 
 None. This project must never store passwords, API keys, or real personal information.
@@ -66,7 +85,7 @@ Only change your own files (see the [work split](docs/p3/P3_WORK_SPLIT.md#who-ow
 ## Data sources and credit
 
 - Place names, categories, and descriptions were typed in from UTD's public campus map (<https://www.utdallas.edu/maps/>).
-- Map tiles and map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, shown with [Leaflet](https://leafletjs.com/).
+- Map tiles, map data and the walkway map © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), shown with [Leaflet](https://leafletjs.com/).
 
 ## Folder map
 
