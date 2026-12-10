@@ -14,7 +14,7 @@ Owner: Jay Windisch (Part A). Budget: 3 to 4 pages.
 | Run | `npm start`, then open <http://localhost:3000>. Set `PORT` to use another port. |
 | Run the tests | `npm test` runs every test. `npm run test:coverage` also prints the coverage table and writes `coverage/lcov-report/index.html`. |
 | Configuration not in the repository | None. No passwords, API keys, or personal data are needed or stored. |
-| Verified by (name, machine, date) | TODO: the Part F person, from Appendix B |
+| Verified by (name, machine, date) | Cyril Canete, Windows 10 PC (build 19045.7846), December 9, 2026. Clean clone of `main` at `e984ecc`. See Appendix B for the initial timeout and the rerun with all 170 tests passing. |
 
 ## 3.2 Component inventory
 

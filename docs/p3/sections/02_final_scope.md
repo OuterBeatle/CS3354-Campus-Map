@@ -2,8 +2,6 @@
 
 Owner: Part B (Cyril Canete). Drafted by Jay Windisch from the running build on 9 Dec 2026 for Cyril to check and edit. Budget: ½ to 1 page.
 
-<!-- DRAFT for Cyril: every row below was checked against branch p3/integration on 9 Dec. Change anything you disagree with. Note: §0.4 proposes a different FR-07 to FR-09 mapping from the one used here and in §3 and §5; please pick one and make §0.4 match. -->
-
 ## 2.1 Delivered scope
 
 | Req ID | Requirement, in one line | Delivered? (Yes / Partly / No) |
@@ -15,7 +13,7 @@ Owner: Part B (Cyril Canete). Drafted by Jay Windisch from the running build on 
 | FR-05 | Display available details for a selected location | Yes. Details panel with name, category, description and address when we have one |
 | FR-06 | Filter locations by category | Yes. Six categories, with a message when a category is empty |
 | FR-07 | Clear the search | Yes |
-| FR-08 | Say so when a search has no results | Yes |
+| FR-08 | Say so when a search has no results | Yes. Searching for `zzzz` returned zero results and displayed a message suggesting a spelling check or a building code. See Appendix B. |
 | FR-09 | Go back from the details to the results | Yes. Button and Escape key |
 | FR-10 | Show a walking route between two valid places (conditional) | Partly. Real footpaths across the main campus; Canyon Creek Heights is outside the walkway map |
 | FR-11 | Show a clear "no route found" message (conditional) | Yes |
@@ -24,7 +22,7 @@ Owner: Part B (Cyril Canete). Drafted by Jay Windisch from the running build on 
 | QR-02 | Map usable within 5 seconds in 90% of 20 fresh loads | Yes. 20 of 20 loads (T32) |
 | QR-03 | Map, search and details usable at 360 px and 1280 px without sideways scrolling | Yes (T33) |
 | QR-04 | Search and selection work with the keyboard only | Yes |
-| QR-05 | 20 empty or invalid searches give helpful feedback and no unhandled error | Yes |
+| QR-05 | 20 empty or invalid searches give helpful feedback and no unhandled error | Yes. The 20-search end-to-end test passed on rerun with a 15-second Jest timeout. See Appendix B. |
 | QR-06 | 100% of place names, categories and positions match the approved dataset | Partly. Names and categories are checked by tests; positions were checked by hand, not by a test |
 
 ## 2.2 Dropped or deferred, and why
