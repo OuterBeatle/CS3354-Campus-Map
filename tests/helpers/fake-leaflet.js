@@ -3,7 +3,7 @@
 // It records what the map was asked to do.
 
 function createFakeLeaflet() {
-  const calls = { views: [], fits: [], markers: [], circles: [], lines: [], removed: [] };
+  const calls = { views: [], fits: [], markers: [], circles: [], lines: [], polygons: [], icons: [], panes: {}, removed: [] };
 
   function layer(kind, extra = {}) {
     return Object.assign({
@@ -21,6 +21,7 @@ function createFakeLeaflet() {
         setView(center, zoom) { calls.views.push({ center, zoom }); return m; },
         fitBounds(bounds, opts) { calls.fits.push({ bounds, opts }); return m; },
         removeLayer(l) { calls.removed.push(l); l.removed = true; return m; },
+        createPane(name) { calls.panes[name] = { style: {} }; return calls.panes[name]; },
       };
       calls.map = m;
       return m;
@@ -55,6 +56,21 @@ function createFakeLeaflet() {
       const c = layer('circle', { latlng, options, bindTooltip(text) { this.tooltip = text; return this; } });
       calls.circles.push(c);
       return c;
+    },
+    polygon(rings, options) {
+      const shape = layer('polygon', {
+        rings,
+        options,
+        bindTooltip(text, opts) { this.tooltip = text; this.tooltipOptions = opts; return this; },
+        addTo(target) { this.addedTo = target; if (target.layers) target.layers.push(this); return this; },
+      });
+      calls.polygons.push(shape);
+      return shape;
+    },
+    divIcon(options) {
+      const icon = { kind: 'divIcon', options };
+      calls.icons.push(icon);
+      return icon;
     },
     polyline(points, options) {
       const line = layer('line', { points, options });

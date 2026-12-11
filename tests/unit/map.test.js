@@ -101,3 +101,73 @@ describe('public/js/map.js', () => {
     expect(map.drawRoute({ points: [] })).toBe(false);
   });
 });
+
+describe('public/js/map.js campus look (borrowed from the prototype)', () => {
+  const AREAS = {
+    boundary: [[[32.98, -96.76], [32.99, -96.76], [32.99, -96.74], [32.98, -96.74]]],
+    areas: [
+      { kind: 'building', name: 'ECS South', points: [[1, 1], [1, 2], [2, 2], [2, 1]] },
+      { kind: 'parking', name: '', points: [[3, 3], [3, 4], [4, 4]] },
+      { kind: 'green', points: [[5, 5], [5, 6], [6, 6]] },
+      { kind: 'road', points: [[7, 7], [7, 8], [8, 8]] },
+      { kind: 'water', points: [[9, 9], [9, 10]] },
+      null,
+    ],
+  };
+
+  test('keeps the map on the UTD campus (FR-01)', () => {
+    const { L } = setup();
+    const opts = L.calls.map.options;
+    expect(opts.maxBounds).toEqual(CampusMap.CAMPUS_BOUNDS);
+    expect(opts.maxBoundsViscosity).toBe(1);
+    expect(opts.minZoom).toBe(15);
+    const [[south, west], [north, east]] = CampusMap.CAMPUS_BOUNDS;
+    expect(south).toBeLessThan(CampusMap.UTD_CENTER[0]);
+    expect(north).toBeGreaterThan(CampusMap.UTD_CENTER[0]);
+    expect(west).toBeLessThan(CampusMap.UTD_CENTER[1]);
+    expect(east).toBeGreaterThan(CampusMap.UTD_CENTER[1]);
+  });
+
+  test('showAreas colors each known kind of area, skips the rest, and shades outside the campus', () => {
+    const { L, map } = setup();
+    expect(map.showAreas(AREAS)).toBe(3);
+    const [outside, building, parking, green] = L.calls.polygons;
+    expect(outside.rings.slice(1)).toEqual(AREAS.boundary); // the campus is the hole
+    expect(outside.options.interactive).toBe(false);
+    expect(building.options.fillColor).not.toBe(parking.options.fillColor);
+    expect(green.options.fillColor).not.toBe(building.options.fillColor);
+    expect(L.calls.polygons.every((p) => p.options.pane === 'campusAreas')).toBe(true);
+    expect(L.calls.panes.campusAreas.style.zIndex).toBe(350); // under routes and pins
+    expect(building.tooltip).toBe('ECS South');
+    expect(parking.tooltip).toBeUndefined();
+  });
+
+  test('showAreas again replaces the old areas, and bad data draws nothing', () => {
+    const { L, map } = setup();
+    map.showAreas(AREAS);
+    expect(map.showAreas({ areas: [AREAS.areas[0]] })).toBe(1);
+    const areaLayer = L.calls.polygons[L.calls.polygons.length - 1].addedTo;
+    expect(areaLayer.layers).toHaveLength(1);
+    expect(map.showAreas(null)).toBe(0);
+    expect(map.showAreas({})).toBe(0);
+    expect(areaLayer.layers).toHaveLength(0);
+  });
+
+  test('a shape with a courtyard is drawn with the courtyard cut out', () => {
+    const { L, map } = setup();
+    const outerRing = [[0, 0], [0, 10], [10, 10], [10, 0]];
+    const courtyard = [[4, 4], [4, 6], [6, 6], [6, 4]];
+    expect(map.showAreas({ areas: [{ kind: 'building', name: 'ECS West', points: outerRing, holes: [courtyard] }] })).toBe(1);
+    expect(L.calls.polygons[0].rings).toEqual([outerRing, courtyard]);
+  });
+
+  test('pins are colored by category', () => {
+    const { L, map } = setup();
+    map.showPlaces([
+      { id: 'a', name: 'A', category: 'parking', lat: 1, lng: 2 },
+      { id: 'b', name: 'B', category: 'mystery', lat: 3, lng: 4 },
+    ], {});
+    expect(L.calls.markers[0].options.icon.options.className).toBe('place-pin place-pin--parking');
+    expect(L.calls.markers[1].options.icon.options.className).toBe('place-pin place-pin--other');
+  });
+});

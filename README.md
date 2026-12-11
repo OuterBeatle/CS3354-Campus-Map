@@ -74,6 +74,14 @@ node scripts/build-walkways.mjs
 
 This downloads the paths for the main campus from the OpenStreetMap Overpass API and joins every place to its nearest paths. Restart the server afterwards.
 
+## Rebuild the colored campus areas
+
+`public/data/campus-areas.json` holds the outlines of UTD's buildings, parking lots, green space and water, and the campus boundary, all from OpenStreetMap. The map colors them and stops at the campus edge. To rebuild it:
+
+```
+node scripts/build-campus-areas.mjs
+```
+
 ## Settings not stored in the repo
 
 None. This project must never store passwords, API keys, or real personal information.
