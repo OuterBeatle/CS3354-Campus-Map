@@ -16,7 +16,8 @@ Owner: Jay Windisch. Everyone records their own part; Jay stitches the video tog
 
 | # | Segment | Who | Length | File name to send |
 |---|---|---|---|---|
-| 1 | Team: project and working demo (slides 1 to 10 plus the live app) | Jay | 6 to 7 min | `1_team_jay.mp4` |
+| 1a | Team: slides 1 to 5, including the live demo on slide 5 | Arsh | about 4 min | `1a_team_arsh.mp4` |
+| 1b | Team: slides 6 to 10 | Cyril | about 2½ min | `1b_team_cyril.mp4` |
 | 2 | Part B: campus data | Cyril | about 2 min | `2_cyril.mp4` |
 | 3 | Part D: routing | Arsh | about 2 min | `3_arsh.mp4` |
 | 4 | Part A plus the parts Jay picked up | Jay | about 2 to 2½ min | `4_jay.mp4` |
@@ -25,7 +26,7 @@ Slides: `docs/p3/slides/CampusCompass_P3_Video.pptx` (Arsh's deck, updated with 
 
 ## How to record (so the clips look like one video)
 
-1. Get the final build: `git fetch`, `git checkout p3/integration`, `git pull`, `npm install`, `npm start`, then open <http://localhost:3000>. If PR #2 is merged by the time you record, use `main`.
+1. Get the final build: `git fetch`, `git checkout main`, `git pull`, `npm install`, `npm start`, then open <http://localhost:3000>.
 2. Screen at 1920×1080 if you can. Browser zoom 100%, bookmarks bar hidden, other tabs closed, notifications off (Windows: Focus / Do not disturb).
 3. Record with whatever you like: Windows Game Bar (Win+Alt+R), OBS, or a Teams or Zoom meeting with only you in it. Camera optional.
 4. Use a headset or quiet room. Do a 5-second test and listen back before the real take.
@@ -42,7 +43,7 @@ No script needed. Cover these, in whatever order works for you:
 - **Show something running:** a record in `places.json`, the validation code, and your 13 tests passing (`npx jest tests/unit/database.test.js`) or the S-01 run (`node spikes/s-01/run.js`: 10 loaded, 0 rejected, 0.392 ms).
 - **Link it to the requirements:** FR-01 (places on the map), FR-13 (rejecting bad records, which we kept even though staff editing was dropped), QR-06 (data matches the source), ADR-03 (the database interface). Tests T7 and T8.
 - **One thing you got wrong and fixed:** the Science Learning Center pin (from your §8).
-- **Where to verify it:** commit `c879581`, PR #1, your review of PR #2, and §0.4 and §2 in the report.
+- **Where to verify it:** commit `c879581`, PR #1, your review of PR #3, and §0.4 and §2 in the report.
 - **One honest limit:** positions were checked by hand, not by a test.
 
 ## Segment 3: Arsh, Part D (about 2 minutes)
@@ -58,9 +59,9 @@ No script needed. Cover these:
 - **The slides:** you made the deck.
 - **One thing you got wrong and fixed** (from your §8), and **where to verify it:** your commits (`f87da0b` and the earlier uploads) and §6.
 
-## Segment 1: Jay, team part (script, about 6½ to 7 minutes)
+## Segment 1: team part (script, about 6½ to 7 minutes)
 
-Actions are in brackets. Lines marked *(cut if long)* can go if the take runs over 7 minutes.
+Arsh records slides 1 to 5 and Cyril records slides 6 to 10 (team decision, 9 Dec). Jay wrote this script as a guide; use your own words. The same text is in the slide speaker notes. Actions are in brackets. Lines marked *(cut if long)* can go if the take runs over 7 minutes.
 
 **[Slide 1: title] (0:20)**
 "Hi, we're Team 11 from section 003, and this is CampusCompass, a campus map for UT Dallas. I'm Jay. I'll walk through the project and a working demo, and then each of us will talk about our own part."
@@ -74,7 +75,7 @@ Actions are in brackets. Lines marked *(cut if long)* can go if the take runs ov
 **[Slide 4: architecture] (0:45)**
 "This is the design from P2, and it's how the code is really split. The page talks to one Express server. The search engine finds and ranks places. The database interface loads the place list and rejects bad records before anything else sees them. The routing engine finds the shortest walking path with Dijkstra's algorithm, over a footpath map we built from OpenStreetMap. And the map renderer draws the map, the details panel and the route. Each part only talks to the others through a small interface, so we could build and test them separately."
 
-**[Slide 5: the scenario, then switch to the app] (2:45)**
+**[Slide 5: the scenario, then switch to the app] (2:15)**
 "Now the scenario: our student finds the library and gets walking directions from Parking Structure 4. This is the app running locally with npm start."
 - [Type "library"] "I type 'library'. The search runs on the server, and the best match comes back first."
 - [Click Eugene McDermott Library] "I pick it. The map zooms in and circles it, and the details panel opens."
@@ -82,7 +83,7 @@ Actions are in brackets. Lines marked *(cut if long)* can go if the take runs ov
 - [Choose Parking Structure 4, press Get directions] "I choose Parking Structure 4. The route follows the real sidewalks, from the green start dot to the red destination dot. It's about 670 meters, around 8 minutes, and the steps say which way to walk and along which path."
 - [Press Swap] "Swap reverses it for the walk back."
 - [Search "canyon", open Canyon Creek Heights North, press "Directions to here"] "And when we can't give a route, like Canyon Creek Heights, which is outside our walkway map, it says so plainly instead of drawing something wrong."
-- *(cut if long)* [Search "%%%"] "Searches that can't match anything get a helpful message, not an error."
+- *(optional, skip to stay under 7 minutes)* [Search "%%%"] "Searches that can't match anything get a helpful message, not an error."
 
 **[Slide 6: what you just saw] (0:30)**
 "So the input was a search and a starting place. The server ranked the results, the map highlighted the place, and the server worked out the route. That's use cases UC-01 and UC-02, requirements FR-02 to FR-05 and FR-10, and it's checked end to end by tests T20 and T29."
@@ -118,7 +119,7 @@ Show while talking: the details panel, `public/js/main.js`, the test run (`npm t
 ## Before we upload (about 10 minutes, together)
 
 - [ ] The "video" email went to Dr. Seker by 6 Dec. (If it didn't, email now and explain.)
-- [ ] PR #1 and PR #2 merged into **main**, final commit tagged `P3`, hash on the cover.
+- [ ] All PRs merged into **main**, final commit tagged `P3`, hash on the cover.
 - [ ] Final video on Jay's UTD OneDrive, shared with people at UT Dallas, link on page 1 of the PDF (cover table). Test the link in a private window signed in as a teammate. Copy attached to the `P3` GitHub release.
 - [ ] Every member's §8 and §9 is in; what each person says in their segment matches their §8.
 - [ ] Appendix B (clean clone) done by someone other than Jay.
