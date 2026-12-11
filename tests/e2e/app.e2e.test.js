@@ -208,5 +208,5 @@ describe('whole app, start to finish', () => {
       expect($('#search-status').classList.contains('search-error')).toBe(true);
       expect(document.querySelectorAll('.search-result')).toHaveLength(0);
     }
-  });
+  }, 15000); // 20 searches in a row can pass Jest's 5 s default on a cold first run (seen in Appendix B)
 });
