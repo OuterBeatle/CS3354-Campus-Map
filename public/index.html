@@ -25,8 +25,23 @@
       <!-- Part D fills this in (public/js/directions-ui.js) -->
       <section id="directions" aria-label="Walking directions"></section>
     </aside>
-    <!-- Part E fills this in (public/js/map.js) -->
-    <div id="map" class="map" role="region" aria-label="Campus map"></div>
+    <section class="mapcard" aria-label="Campus map and key">
+      <div class="maphead"><strong>UT Dallas campus</strong><span>Pick a pin or search to see a place</span></div>
+      <!-- Part E fills this in (public/js/map.js) -->
+      <div id="map" class="map" role="region" aria-label="Campus map"></div>
+      <ul class="legend" aria-label="Map key">
+        <li><span class="dot dot--academic"></span>Academic</li>
+        <li><span class="dot dot--library"></span>Library</li>
+        <li><span class="dot dot--dining"></span>Dining</li>
+        <li><span class="dot dot--facilities"></span>Facilities</li>
+        <li><span class="dot dot--parking"></span>Parking</li>
+        <li><span class="dot dot--residential"></span>Residential</li>
+        <li><span class="swatch swatch--building"></span>Building</li>
+        <li><span class="swatch swatch--parking"></span>Parking lot</li>
+        <li><span class="swatch swatch--green"></span>Green space</li>
+        <li><span class="swatch swatch--water"></span>Water</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="app-footer">

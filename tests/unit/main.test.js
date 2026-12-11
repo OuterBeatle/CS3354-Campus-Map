@@ -101,3 +101,28 @@ test('if the network fails, the page still starts with no places', async () => {
   expect(app.places).toEqual([]);
   expect(env.console.error).toHaveBeenCalled();
 });
+
+test('loads the colored campus areas for the map when the map can show them', async () => {
+  const AREAS = { areas: [] };
+  const { env, parts } = fakeEnv({
+    fetchResult: async (url) => ({ ok: true, json: async () => (url === '/data/campus-areas.json' ? AREAS : PLACES) })
+  });
+  parts.map.showAreas = jest.fn(() => 0);
+  const app = await start(env);
+  expect(env.fetch).toHaveBeenCalledWith('/data/campus-areas.json');
+  expect(parts.map.showAreas).toHaveBeenCalledWith(AREAS);
+  expect(app.places).toBe(PLACES);
+});
+
+test('if the campus areas fail to load, the places still load', async () => {
+  const { env, parts } = fakeEnv({
+    fetchResult: async (url) => (url === '/data/campus-areas.json'
+      ? { ok: false, status: 404 }
+      : { ok: true, json: async () => PLACES })
+  });
+  parts.map.showAreas = jest.fn();
+  const app = await start(env);
+  expect(parts.map.showAreas).not.toHaveBeenCalled();
+  expect(env.console.error).toHaveBeenCalledWith('Could not load campus areas:', expect.any(Error));
+  expect(app.places).toBe(PLACES);
+});

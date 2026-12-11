@@ -42,6 +42,19 @@
     }
   }
 
+  // Colored campus areas (buildings, parking, green space). The map still works without them.
+  async function loadAreas(env, map) {
+    if (typeof map.showAreas !== 'function') return 0;
+    try {
+      var response = await env.fetch('/data/campus-areas.json');
+      if (!response.ok) throw new Error('GET /data/campus-areas.json answered ' + response.status);
+      return map.showAreas(await response.json());
+    } catch (error) {
+      env.console.error('Could not load campus areas:', error);
+      return 0;
+    }
+  }
+
   /** env is the browser window in real use, or a fake one in tests. */
   async function start(env) {
     var doc = env.document;
@@ -68,9 +81,11 @@
       onClear: function () { map.clearRoute(); }
     });
 
+    var areasLoaded = loadAreas(env, map);
     var places = await loadPlaces(env);
     map.showPlaces(places, { onSelect: selectPlace });
     directions.setPlaces(places);
+    await areasLoaded;
 
     return { map: map, search: search, details: details, directions: directions, places: places, selectPlace: selectPlace };
   }
