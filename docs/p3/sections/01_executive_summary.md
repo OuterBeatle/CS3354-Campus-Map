@@ -13,7 +13,7 @@ CampusCompass is a web app that runs on a laptop and helps students and visitors
 - The map shows a marker for each of the 10 places; picking one zooms to it and circles it (FR-01, FR-04). The data loader rejects any record missing a required field.
 - Picking a place opens a details panel with its name, category, description and address, and "Back to results" or Escape returns to the list (FR-05, FR-09). Everything works with the keyboard only (QR-04).
 - From the details panel, "Directions to here" or "Directions from here" fills in one end of the route; after the other end is chosen, the route is drawn on the map along real footpaths, with green and red start and end dots, a distance, a walking time and step-by-step directions. A Swap button reverses the route (FR-10, FR-11).
-- 170 automated tests pass, covering 97.6% of statements and 90.9% of branches; mutation testing scores 77.6% (§4). Two browser checks confirm the map loads within 5 seconds and fits at 360 px and 1280 px (QR-02, QR-03).
+- 177 automated tests pass, covering 97.7% of statements and 91.4% of branches; mutation testing scores 77.6% (§4). Two browser checks confirm the map loads within 5 seconds and fits at 360 px and 1280 px (QR-02, QR-03).
 
 ## What does not work, or was not built
 

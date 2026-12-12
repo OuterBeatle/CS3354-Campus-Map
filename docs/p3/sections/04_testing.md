@@ -69,7 +69,7 @@ All tests are in `tests/`. "Unit" tests run one module; "API" tests send real HT
 
 | | |
 |---|---|
-| Tests written / passing / failing | 170 / 170 / 0 in 11 Jest files (`npm test` on branch p3/integration, 9 Dec 2026), plus the two browser checks T32 and T33 |
+| Tests written / passing / failing | 177 / 177 / 0 in 11 Jest files (`npm test` on `main`, 11 Dec 2026), plus the two browser checks T32 and T33 |
 | How the suite is run | `npm test` (all tests); `npm run test:coverage` (with coverage); `npm run test:mutation` (Stryker mutation testing, about 30 minutes); `npm run check:browser` (T32 and T33; needs Edge or Chrome) |
 | Any test that is flaky, and why | T27 (20 invalid searches in a row) once went past Jest's 5-second default limit on a first run on a fresh clone, on Windows (Appendix B); the rerun passed. Nothing was wrong with the code: the 20 searches run one after another against a server that had only just started. We gave the test a 15-second limit. T19 measures time, so a very slow computer could fail it; its limit is the 2 s in QR-01, far above the few milliseconds it takes |
 | Defects these tests actually found | No test caught a bug in code that was already committed; the tests were written alongside the code and failed first while it was being built. Two real defects were found by running the app and now have tests or checks: (1) a second copy of the server printed "running" and quit when port 3000 was busy, leaving an old server answering (fixed in `cf6127d`); (2) the route line cut across buildings because the hand-drawn walkway map was too coarse, fixed by building it from OpenStreetMap footpaths, with T11 now checking that a real route is no more than 1.8 times the straight-line distance |
@@ -78,8 +78,8 @@ All tests are in `tests/`. "Unit" tests run one module; "API" tests send real HT
 
 | Measure | Value | What it does and does not tell a reader |
 |---|---|---|
-| Statement coverage | 97.6% (718 of 736) | Almost every line runs during the tests. It does not say whether the tests check what those lines did |
-| Branch coverage | 90.9% (399 of 439) | Most if/else paths run. The gaps are mostly "no fetch available" and "no Leaflet" fallbacks |
+| Statement coverage | 97.7% (758 of 776) | Almost every line runs during the tests. It does not say whether the tests check what those lines did |
+| Branch coverage | 91.4% (424 of 464) | Most if/else paths run. The gaps are mostly "no fetch available" and "no Leaflet" fallbacks |
 | Mutation score (Stryker) | 77.6% (1,244 of 1,604 mutants killed or timed out, 360 survived; 16 more could not run) | When the code is changed on purpose, the tests notice about three times in four. Most survivors change message wording or CSS class names that no test reads exactly |
 | Our one-sentence reading of the pair | | The tests run nearly all the code, but about a quarter of small changes still pass, so the suite is strong on behaviour and weaker on exact text and styling |
 
@@ -91,7 +91,7 @@ A building put in the wrong place on the map. The positions in `server/data/plac
 
 | ID | What is wrong | Effect on the user | Why it is still here |
 |---|---|---|---|
-| D1 | Walking routes only cover 9 main places; other buildings (for example CH7) have no path | The user gets "No walking route found" for those buildings | Mapping every path by hand was more than three people could do in time; the message (FR-11) says why |
+| D1 | Walking routes only cover 9 main places; other buildings (for example CH7) have no path | The user gets "No walking route found" for those buildings | The walkway map was built for the main campus, inside Loop Road; outside it the app shows the FR-11 message instead of drawing a wrong line |
 | D2 | Walkway junctions were placed by hand (fixed) | The line on the map cut across grass and buildings. Fixed by building `walkways.json` from OpenStreetMap footpaths; the line now only crosses a building between its marker and the nearest path | Same as D1; the directions panel says the route is approximate |
 | D3 | Staff cannot add a place (FR-12) | New buildings need someone to edit `places.json` | Dropped from scope (§2.2) |
 | D4 | The browser checks (T32, T33) are not part of `npm test` | Someone has to run them on purpose | They need Edge or Chrome installed, which a clean clone may not have |
