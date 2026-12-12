@@ -8,7 +8,7 @@ Owner: Part E Michael Budget: 2 to 3 pages.
 
 | ID | Requirement or decision | Design element | Code | Evidence | Status |
 |---|---|---|---|---|---|
-| FR-01 | Display the campus map and places | Map renderer | `public/js/map.js:51` (create), `:48` (showPlaces) | T17, T23 | OK |
+| FR-01 | Display the campus map and places | Map renderer | `public/js/map.js:51` (create), `:76` (showPlaces) | T17, T23 | OK |
 | FR-02 | Search by name or keyword | Search engine, UC-01 | `server/search.js:51` (matchScore) | T1, T2, T20 | OK |
 | FR-03 | Show matching results | Search engine, UC-01 | `server/search.js:74`, `public/js/search-ui.js:97` (renderResults) | T3, T5, T15, T21 | OK |
 | FR-04 | Select a place and highlight it on the map | Map renderer, UC-01 | `public/js/map.js:126` (focusPlace), `public/js/main.js:70` | T17, T20, T21 | OK |
@@ -18,17 +18,17 @@ Owner: Part E Michael Budget: 2 to 3 pages.
 | FR-08 | Say so when a search has no results | Search engine (search box), UC-01 alternate flow | `public/js/search-ui.js:114` | T13, T27, T31 | OK |
 | FR-09 | Go back from the details to the results | Details panel, UC-04 | `public/js/details-panel.js:67`, `:125` (Escape), `public/js/main.js:74` | T16, T26 | OK |
 | FR-10 | Walking route between two places | Routing engine, UC-02 | `server/routing.js:85` (findShortestPath), `:176` (shortestRoute), `public/js/map.js:143` (drawRoute); UC-02 starts or ends at the selected place: `public/js/details-panel.js:90`, `public/js/directions-ui.js:106` (setDestination), `:110` (setStart), `public/js/main.js:76` | T9, T11, T12, T18, T24, T28, T29 | PARTIAL |
-| FR-11 | "No route found" message | Routing engine, UC-02 | `server/routes/route.js:10`, `public/js/directions-ui.js:79`; "not available" (UC-02 A1) `server/routes/route.js:19` | T10, T12, T25, T30 | OK |
+| FR-11 | "No route found" message | Routing engine, UC-02 | `server/routes/route.js:10`, `public/js/directions-ui.js:177–179`; "not available" (UC-02 A1) `server/routes/route.js:19` | T10, T12, T25, T30 | OK |
 | FR-12 | Staff add a place | Not built (dropped, §2.2) | none | none | NOT IMPLEMENTED |
 | FR-13 | Reject records missing fields (P2: only if staff editing is built) | Database interface | `server/database.js:62` (validatePlace), `:27` (loadPlaces) | T7, T8 | DRIFTS |
 | FR-14 | Attribution for map and data | Map renderer | `public/js/map.js:31`, `public/index.html:49` | T17, T23 | OK |
 | QR-01 | Search within 2 s for 500 records | Search engine, QAS-01 | `server/search.js:74` | T19 | OK |
 | QR-02 | Map usable within 5 s in 90% of 20 fresh loads | Map renderer | `public/js/map.js`, Leaflet served locally from `node_modules` | T32: 20 of 20 loads within 5 s, median 160 ms | OK |
 | QR-03 | Usable at 360 px and 1280 px | Map renderer, QAS-02 | `public/css/style.css:97` | T33: no sideways scrolling; map, search and details on screen at both widths | OK |
-| QR-04 | Keyboard-only search and selection | Map renderer | `public/css/style.css:20` (focus outline), `public/js/map.js:82` (keyboard markers), `public/js/details-panel.js:116` | T16, T26 | OK |
+| QR-04 | Keyboard-only search and selection | Map renderer | `public/css/style.css:20` (focus outline), `public/js/map.js:82–87` (keyboard markers), `public/js/details-panel.js:116` | T16, T26 | OK |
 | QR-05 | Helpful message for empty/invalid search | Search engine, QAS-03 | `server/search.js:30` (validateQuery), `server/routes/search.js:13` | T4, T6, T13, T27 | OK |
 | QR-06 | Data matches approved dataset | Database interface | `server/data/places.json`, `server/database.js:62` | T7, T8 (format only) | PARTIAL |
-| ADR-01 | Single-page web app; search runs on the server | Express server + page | `server/app.js`, `server/routes/search.js:13`, `public/js/main.js:59` | T5, T20 | OK |
+| ADR-01 | Single-page web app; search runs on the server | Express server + page | `server/app.js`, `server/routes/search.js:13`, `public/js/main.js:58` | T5, T20 | OK |
 | ADR-02 | Separate map renderer, search engine, routing engine | Component view (P2 §6) | `public/js/map.js`, `server/search.js`, `server/routing.js`, joined only in `public/js/main.js` | T17, T1 to T6, T9 to T12 each test one part alone | OK |
 | ADR-03 | Database interface between data and the rest | Database interface | `server/database.js:27`; search and routing get data as arguments, never read files | T7, T8 | OK |
 
